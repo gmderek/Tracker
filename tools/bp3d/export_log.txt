@@ -1,8 +1,8 @@
-00:00.274  blend            | Read blend: "/tmp/za/Z-Anatomy/Startup.blend"
-00:00.504  blend.doversion  | WARNING Region type 5 missing in space type "Text" (id: 9) - removing region
-00:00.538  blend.doversion  | WARNING Region type 9 missing in space type "Userpref" (id: 19) - removing region
-00:00.538  blend.doversion  | WARNING Region type 9 missing in space type "Userpref" (id: 19) - removing region
-00:01.223  depsgraph        | WARNING Dependency cycle detected:
+00:00.355  blend            | Read blend: "/tmp/za/Z-Anatomy/Startup.blend"
+00:00.687  blend.doversion  | WARNING Region type 5 missing in space type "Text" (id: 9) - removing region
+00:00.731  blend.doversion  | WARNING Region type 9 missing in space type "Userpref" (id: 19) - removing region
+00:00.731  blend.doversion  | WARNING Region type 9 missing in space type "Userpref" (id: 19) - removing region
+00:01.811  depsgraph        | WARNING Dependency cycle detected:
                             |   CUOesophagus/GEOMETRY_EVAL() depends on
                             |   OBOesophagus-profile/TRANSFORM_FINAL() via 'Curve Bevel Transform'
                             |   OBOesophagus-profile/TRANSFORM_SIMULATION_INIT() via 'Simulation -> Final Transform'
@@ -16,59 +16,1301 @@
                             |   CUOesophagus/GEOMETRY_EVAL_DONE() via 'Object Geometry Base Data'
                             |   CUOesophagus/GEOMETRY_EVAL() via 'ObData Geom Eval Done'
                             | 
-00:01.245  depsgraph        | WARNING Detected 1 dependency cycles
-Traceback (most recent call last):
-  File "/usr/lib/blender/scripts/addons_core/io_scene_gltf2/__init__.py", line 1090, in execute
-    from .blender.exp import export as gltf2_blender_export
-  File "/usr/lib/blender/scripts/addons_core/io_scene_gltf2/blender/exp/export.py", line 17, in <module>
-    from . import gather as gltf2_blender_gather
-  File "/usr/lib/blender/scripts/addons_core/io_scene_gltf2/blender/exp/gather.py", line 11, in <module>
-    from . import nodes as gltf2_blender_gather_nodes
-  File "/usr/lib/blender/scripts/addons_core/io_scene_gltf2/blender/exp/nodes.py", line 15, in <module>
-    from . import tree as gltf2_blender_gather_tree
-  File "/usr/lib/blender/scripts/addons_core/io_scene_gltf2/blender/exp/tree.py", line 7, in <module>
-    import numpy as np
-ModuleNotFoundError: No module named 'numpy'
-01:39.478  bpy.rna          | ERROR Python script error in EXPORT_SCENE_OT_gltf.execute
-Traceback (most recent call last):
-  File "/home/runner/work/Workout/Workout/tools/blend_export.py", line 95, in <module>
-    bpy.ops.export_scene.gltf(filepath=os.path.abspath("web/anatomy/body.glb"), export_format="GLB", export_apply=True,
-    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-        export_materials="NONE", export_texcoords=False, export_normals=True, export_animations=False, export_skins=False,
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-        export_morph=False, export_yup=True, export_draco_mesh_compression_enable=True, export_draco_mesh_compression_level=7,
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-        export_draco_position_quantization=12, export_draco_normal_quantization=8)
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/lib/blender/scripts/modules/bpy/ops.py", line 109, in __call__
-    ret = _op_call(self.idname_py(), kw)
-RuntimeError: Error: Python: Traceback (most recent call last):
-  File "/usr/lib/blender/scripts/addons_core/io_scene_gltf2/__init__.py", line 1090, in execute
-    from .blender.exp import export as gltf2_blender_export
-  File "/usr/lib/blender/scripts/addons_core/io_scene_gltf2/blender/exp/export.py", line 17, in <module>
-    from . import gather as gltf2_blender_gather
-  File "/usr/lib/blender/scripts/addons_core/io_scene_gltf2/blender/exp/gather.py", line 11, in <module>
-    from . import nodes as gltf2_blender_gather_nodes
-  File "/usr/lib/blender/scripts/addons_core/io_scene_gltf2/blender/exp/nodes.py", line 15, in <module>
-    from . import tree as gltf2_blender_gather_tree
-  File "/usr/lib/blender/scripts/addons_core/io_scene_gltf2/blender/exp/tree.py", line 7, in <module>
-    import numpy as np
-ModuleNotFoundError: No module named 'numpy'
-Location: /usr/lib/blender/scripts/modules/bpy/ops.py:109
+00:01.827  depsgraph        | WARNING Detected 1 dependency cycles
+ERROR Draco mesh compression is not available because library could not be found at /usr/lib/blender/scripts/addons_core/io_scene_gltf2/libextern_draco.so
+23:28:11 | INFO: Starting glTF 2.0 export
+23:28:11 | INFO: Extracting primitive: Parietal bone.r.001
+23:28:11 | INFO: Primitives created: 1
+23:28:11 | INFO: Extracting primitive: Parietal bone.l.001
+23:28:11 | INFO: Primitives created: 1
+23:28:11 | INFO: Extracting primitive: Frontal bone.001
+23:28:11 | INFO: Primitives created: 1
+23:28:11 | INFO: Extracting primitive: Occipital bone.001
+23:28:11 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Temporal bone.002
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Nasal bone.002
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Maxilla.002
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Zygomatic bone.002
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | WARNING: Mesh Mandible.001 is not valid, and may be exported wrongly
+23:28:12 | INFO: Extracting primitive: Mandible.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Upper medial incisor.002
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Upper lateral incisor.002
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Upper canine.002
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Lower medial incisor.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Lower lateral incisor.002
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Lower canine.002
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Upper first premolar.002
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Upper second premolar.002
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Upper first molar tooth.002
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Upper second molar tooth.002
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Lower first premolar.002
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Lower second premolar.002
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Lower first molar tooth.002
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Lower second molar tooth.002
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Atlas (C1).001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Vertebra C6.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Vertebra C3.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Vertebra C5.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Vertebra C7.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Vertebra C4.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Vertebra T2.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Vertebra T3.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Vertebra T4.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Vertebra T5.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Vertebra T6.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Vertebra T7.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Vertebra T9.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Vertebra T10.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Vertebra T11.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Vertebra T12.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Vertebra T8.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Vertebra T1.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Vertebra L1.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Vertebra L2.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Vertebra L4.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Vertebra L5.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Vertebra L3.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Coccyx.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Fifth rib.002
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: First rib.002
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Fourth rib.002
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Second rib.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Seventh rib.002
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Sixth rib.002
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Third rib.002
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Eleventh rib.002
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Twelfth rib.002
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Eighth rib.002
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Ninth rib.002
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Tenth rib.002
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Manubrium of sternum.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Xiphoid process.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Body of sternum.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Clavicle.002
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Humerus.002
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Patella.002
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Talus.r.002
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Calcaneus.r.002
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Navicular bone.002
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Cuboid bone.002
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Intermediate cuneiform bone.r.002
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Lateral cuneiform bone.r.002
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Medial cuneiform bone.r.002
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: First metatarsal bone.002
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Fifth metatarsal bone.002
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Second metatarsal bone.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Third metatarsal bone.002
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Fourth metatarsal bone.002
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Distal phalanx of fifth finger of foot.002
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Distal phalanx of first finger of foot.002
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Distal phalanx of fourth finger of foot.002
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Distal phalanx of second finger of foot.002
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Distal phalanx of third finger of foot.002
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Middle phalanx of second finger of foot.002
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Middle phalanx of third finger of foot.002
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Middle phalanx of fourth finger of foot.002
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Middle phalanx of fifth finger of foot.002
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Proximal phalanx of first finger of foot.002
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Proximal phalanx of second finger of foot.002
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Proximal phalanx of third finger of foot.002
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Proximal phalanx of fourth finger of foot.002
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Proximal phalanx of fifth finger of foot.002
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Sesamoid bones of foot.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Distal phalanx of first finger of hand.002
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Distal phalanx of second finger of hand.002
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Distal phalanx of third finger of hand.002
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Distal phalanx of fourth finger of hand.002
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Distal phalanx of fifth finger of hand.r.002
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Middle phalanx of second finger of hand.002
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Middle phalanx of third finger of hand.002
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Middle phalanx of fourth finger of hand.002
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Middle phalanx of fifth finger of hand.002
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Proximal phalanx of first finger of hand.002
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Proximal phalanx of second finger of hand.002
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Proximal phalanx of third finger of hand.002
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Proximal phalanx of fourth finger of hand.002
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Proximal phalanx of fifth finger of hand.002
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: First metacarpal bone.002
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Second metacarpal bone.002
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Third metacarpal bone.002
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Fourth metacarpal bone.002
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Fifth metacarpal bone.002
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Capitate bone.002
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Hamate bone.002
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Lunate bone.002
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Pisiform bone.002
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Scaphoid bone.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Trapezium bone.002
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Trapezoid bone.002
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Triquetrum bone.002
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Axis (C2).001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Scapula.002
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Radius.002
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Ulna.002
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Femur.002
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Hip bone.002
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Tibia.002
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Fibula.002
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Sacrum.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Temporal bone.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Nasal bone.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Maxilla.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Zygomatic bone.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Upper medial incisor.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Upper lateral incisor.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Upper canine.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Lower medial incisor.002
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Lower lateral incisor.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Lower canine.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Upper first premolar.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Upper second premolar.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Upper first molar tooth.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Upper second molar tooth.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Lower first premolar.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Lower second premolar.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Lower first molar tooth.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Lower second molar tooth.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Fifth rib.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: First rib.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Fourth rib.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Second rib.002
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Seventh rib.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Sixth rib.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Third rib.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Eleventh rib.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Twelfth rib.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Ninth rib.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Tenth rib.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Clavicle.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Humerus.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Patella.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Talus.r.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Calcaneus.r.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Navicular bone.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Cuboid bone.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Intermediate cuneiform bone.r.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Lateral cuneiform bone.r.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Medial cuneiform bone.r.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: First metatarsal bone.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Fifth metatarsal bone.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Second metatarsal bone.002
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Third metatarsal bone.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Fourth metatarsal bone.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Distal phalanx of fifth finger of foot.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Distal phalanx of first finger of foot.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Distal phalanx of fourth finger of foot.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Distal phalanx of second finger of foot.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Distal phalanx of third finger of foot.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Middle phalanx of second finger of foot.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Middle phalanx of third finger of foot.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Middle phalanx of fourth finger of foot.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Middle phalanx of fifth finger of foot.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Proximal phalanx of first finger of foot.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Proximal phalanx of second finger of foot.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Proximal phalanx of third finger of foot.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Proximal phalanx of fourth finger of foot.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Proximal phalanx of fifth finger of foot.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Sesamoid bones of foot.002
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Distal phalanx of first finger of hand.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Distal phalanx of second finger of hand.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Distal phalanx of third finger of hand.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Distal phalanx of fourth finger of hand.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Distal phalanx of fifth finger of hand.r.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Middle phalanx of second finger of hand.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Middle phalanx of third finger of hand.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Middle phalanx of fourth finger of hand.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Middle phalanx of fifth finger of hand.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Proximal phalanx of first finger of hand.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Proximal phalanx of second finger of hand.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Proximal phalanx of third finger of hand.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Proximal phalanx of fourth finger of hand.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Proximal phalanx of fifth finger of hand.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: First metacarpal bone.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Second metacarpal bone.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Third metacarpal bone.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Fourth metacarpal bone.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Fifth metacarpal bone.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Capitate bone.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Hamate bone.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Lunate bone.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Pisiform bone.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Scaphoid bone.002
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Trapezium bone.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Trapezoid bone.001
+23:28:12 | INFO: Primitives created: 1
+23:28:12 | INFO: Extracting primitive: Triquetrum bone.001
+23:28:12 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Scapula.001
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Radius.001
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Ulna.001
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Femur.001
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Hip bone.001
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Tibia.001
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Fibula.001
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Eighth rib.001
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Muscular system.g.001
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Frontalis muscle.002
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Occipitalis muscle.002
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Epicranial aponeurosis.002
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Frontalis muscle.001
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Occipitalis muscle.001
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Epicranial aponeurosis.001
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Temporoparietalis muscle.002
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Temporoparietalis muscle.001
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Nasalis muscle.002
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Nasalis muscle.001
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Orbital part of orbicularis oculi.002
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Palpebral part of orbicularis oculi.002
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Orbital part of orbicularis oculi.001
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Palpebral part of orbicularis oculi.001
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Orbicularis oris muscle.002
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Orbicularis oris muscle.001
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Zygomaticus major muscle.002
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Corrugator supercilii.002
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Depressor anguli oris.002
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Depressor labii inferioris.002
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Levator anguli oris.002
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Procerus muscle.002
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Risorius muscle.002
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Zygomaticus minor muscle.002
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Levator labii superioris.002
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Depressor septi nasi.002
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Mentalis muscle.002
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Levator nasolabialis.002
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Bucinator.002
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Zygomaticus major muscle.001
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Corrugator supercilii.001
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Depressor anguli oris.001
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Depressor labii inferioris.001
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Levator anguli oris.001
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Procerus muscle.001
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Risorius muscle.001
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Zygomaticus minor muscle.001
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Levator labii superioris.001
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Depressor septi nasi.001
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Mentalis muscle.001
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Levator nasolabialis.001
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Bucinator.001
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Superficial part of masseter.002
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Deep part of masseter.002
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Superficial part of masseter.001
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Deep part of masseter.001
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Temporalis muscle.002
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Temporalis muscle.001
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Sternocleidomastoid muscle.002
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Sternocleidomastoid muscle.001
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Intermediate tendon of digastric muscle.002
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Anterior belly of digastric muscle.002
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Posterior belly of digastric muscle.002
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Intermediate tendon of digastric muscle.001
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Anterior belly of digastric muscle.001
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Posterior belly of digastric muscle.001
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Mylohyoid muscle.002
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Stylohyoid muscle.002
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Geniohyoid muscle.002
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Mylohyoid muscle.001
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Stylohyoid muscle.001
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Geniohyoid muscle.001
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Omohyoid muscle.002
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Omohyoid muscle.001
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Sternohyoid muscle.002
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Sternohyoid muscle.001
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Platysma.002
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Scalenus medius muscle.002
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Scalenus posterior muscle.002
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Scalenus anterior muscle.002
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Longus capitis muscle.002
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Longus colli muscle.002
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Rectus anterior capitis muscle.002
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Rectus lateralis capitis muscle.002
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Platysma.001
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Scalenus medius muscle.001
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Scalenus posterior muscle.001
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Scalenus anterior muscle.001
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Longus capitis muscle.001
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Longus colli muscle.001
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Rectus anterior capitis muscle.001
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Rectus lateralis capitis muscle.001
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Posterior layer of thoracolumbar fascia.002
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Posterior layer of thoracolumbar fascia.001
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Obliquus inferior capitis muscle.002
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Obliquus superior capitis muscle.002
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Rectus posterior major capitis muscle.002
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Rectus posterior minor capitis muscle.002
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Obliquus inferior capitis muscle.001
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Obliquus superior capitis muscle.001
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Rectus posterior major capitis muscle.001
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Rectus posterior minor capitis muscle.001
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Iliocostalis lumborum muscle.002
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Iliocostalis thoracis muscle.002
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Iliocostalis lumborum muscle.001
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Iliocostalis thoracis muscle.001
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Longissimus thoracis muscle.002
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Longissimus thoracis muscle.001
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | WARNING: Mesh Longissimus capitis muscle.002 is not valid, and may be exported wrongly
+23:28:13 | INFO: Extracting primitive: Longissimus capitis muscle.002
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Longissimus colli muscle.002
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | WARNING: Mesh Longissimus capitis muscle.001 is not valid, and may be exported wrongly
+23:28:13 | INFO: Extracting primitive: Longissimus capitis muscle.001
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Longissimus colli muscle.001
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Spinalis capitis muscle.002
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Spinalis colli muscle.002
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Spinalis thoracis muscle.002
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Spinalis capitis muscle.001
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Spinalis colli muscle.001
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Spinalis thoracis muscle.001
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Splenius capitis muscle.002
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Splenius colli muscle.002
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Splenius capitis muscle.001
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Splenius colli muscle.001
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Multifidus colli muscle.002
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Multifidus thoracis muscle.002
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Multifidus lumborum muscle.002
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Multifidus colli muscle.001
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Multifidus thoracis muscle.001
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Multifidus lumborum muscle.001
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Semispinalis thoracis muscle.001
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Semispinalis colli muscle.002
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Semispinalis thoracis muscle.002
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Semispinalis colli muscle.001
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Rotatores.001
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Rotatores.002
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Interspinales colli muscles.002
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Interspinales thoracis muscles.002
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Interspinales lumborum muscles.002
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Interspinales colli muscles.001
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Interspinales thoracis muscles.001
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Interspinales lumborum muscles.001
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Ascending part of trapezius muscle.002
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Descending part of trapezius muscle.002
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Transverse part of trapezius muscle.002
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Ascending part of trapezius muscle.001
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Descending part of trapezius muscle.001
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Transverse part of trapezius muscle.001
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Dorsal parts of lateral intertransversarii lumborum muscles.002
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Ventral parts of lateral intertransversarii lumborum muscles.002
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Dorsal parts of lateral intertransversarii lumborum muscles.001
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Ventral parts of lateral intertransversarii lumborum muscles.001
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Levator scapulae.002
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Rhomboid major muscle.002
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Rhomboid minor muscle.002
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Latissimus dorsi muscle.002
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Serratus posterior inferior muscle.002
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Serratus posterior superior muscle.002
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Levator scapulae.001
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Rhomboid major muscle.001
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Rhomboid minor muscle.001
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Latissimus dorsi muscle.001
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Serratus posterior inferior muscle.001
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Serratus posterior superior muscle.001
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Clavicular head of pectoralis major muscle.002
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Sternocostal head of pectoralis major muscle.002
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: (Abdominal part of pectoralis major muscle).002
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Clavicular head of pectoralis major muscle.001
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: Sternocostal head of pectoralis major muscle.001
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | INFO: Extracting primitive: (Abdominal part of pectoralis major muscle).001
+23:28:13 | INFO: Primitives created: 1
+23:28:13 | WARNING: Mesh Levatores longi costarum.002 is not valid, and may be exported wrongly
+23:28:14 | INFO: Extracting primitive: Levatores longi costarum.002
+23:28:14 | INFO: Primitives created: 1
+23:28:14 | WARNING: Mesh Levatores breves costarum.002 is not valid, and may be exported wrongly
+23:28:14 | INFO: Extracting primitive: Levatores breves costarum.002
+23:28:14 | INFO: Primitives created: 1
+23:28:14 | WARNING: Mesh Levatores longi costarum.001 is not valid, and may be exported wrongly
+23:28:14 | INFO: Extracting primitive: Levatores longi costarum.001
+23:28:14 | INFO: Primitives created: 1
+23:28:14 | WARNING: Mesh Levatores breves costarum.001 is not valid, and may be exported wrongly
+23:28:14 | INFO: Extracting primitive: Levatores breves costarum.001
+23:28:14 | INFO: Primitives created: 1
+23:28:14 | INFO: Extracting primitive: Pectoralis minor muscle.002
+23:28:14 | INFO: Primitives created: 1
+23:28:14 | INFO: Extracting primitive: Serratus anterior muscle.002
+23:28:14 | INFO: Primitives created: 1
+23:28:14 | INFO: Extracting primitive: Subclavius muscle.002
+23:28:14 | INFO: Primitives created: 1
+23:28:14 | INFO: Extracting primitive: Pectoralis minor muscle.001
+23:28:14 | INFO: Primitives created: 1
+23:28:14 | INFO: Extracting primitive: Serratus anterior muscle.001
+23:28:14 | INFO: Primitives created: 1
+23:28:14 | INFO: Extracting primitive: Subclavius muscle.001
+23:28:14 | INFO: Primitives created: 1
+23:28:14 | INFO: Extracting primitive: Rectus abdominis muscle.002
+23:28:14 | INFO: Primitives created: 1
+23:28:14 | INFO: Extracting primitive: Rectus abdominis muscle.001
+23:28:14 | INFO: Primitives created: 1
+23:28:14 | INFO: Extracting primitive: External abdominal oblique muscle.002
+23:28:14 | INFO: Primitives created: 1
+23:28:14 | INFO: Extracting primitive: External abdominal oblique muscle.001
+23:28:14 | INFO: Primitives created: 1
+23:28:14 | INFO: Extracting primitive: Internal abdominal oblique muscle.002
+23:28:14 | INFO: Primitives created: 1
+23:28:14 | INFO: Extracting primitive: Internal abdominal oblique muscle.001
+23:28:14 | INFO: Primitives created: 1
+23:28:14 | INFO: Extracting primitive: Transversus abdominis muscle.002
+23:28:14 | INFO: Primitives created: 1
+23:28:14 | INFO: Extracting primitive: Transversus abdominis muscle.001
+23:28:14 | INFO: Primitives created: 1
+23:28:14 | INFO: Extracting primitive: Linea alba.001
+23:28:14 | INFO: Primitives created: 1
+23:28:14 | INFO: Extracting primitive: Pyramidalis muscle.002
+23:28:14 | INFO: Primitives created: 1
+23:28:14 | INFO: Extracting primitive: Quadratus lumborum muscle.002
+23:28:14 | INFO: Primitives created: 1
+23:28:14 | INFO: Extracting primitive: Pyramidalis muscle.001
+23:28:14 | INFO: Primitives created: 1
+23:28:14 | INFO: Extracting primitive: Quadratus lumborum muscle.001
+23:28:14 | INFO: Primitives created: 1
+23:28:14 | INFO: Extracting primitive: Acromial part of deltoid muscle.002
+23:28:14 | INFO: Primitives created: 1
+23:28:14 | INFO: Extracting primitive: Clavicular part of deltoid muscle.002
+23:28:14 | INFO: Primitives created: 1
+23:28:14 | INFO: Extracting primitive: Scapular spinal part of deltoid muscle.002
+23:28:14 | INFO: Primitives created: 1
+23:28:14 | INFO: Extracting primitive: Acromial part of deltoid muscle.001
+23:28:14 | INFO: Primitives created: 1
+23:28:14 | INFO: Extracting primitive: Clavicular part of deltoid muscle.001
+23:28:14 | INFO: Primitives created: 1
+23:28:14 | INFO: Extracting primitive: Scapular spinal part of deltoid muscle.001
+23:28:14 | INFO: Primitives created: 1
+23:28:14 | INFO: Extracting primitive: Subscapularis muscle.002
+23:28:14 | INFO: Primitives created: 1
+23:28:14 | INFO: Extracting primitive: Supraspinatus muscle.002
+23:28:14 | INFO: Primitives created: 1
+23:28:14 | INFO: Extracting primitive: Teres minor muscle.002
+23:28:14 | INFO: Primitives created: 1
+23:28:14 | INFO: Extracting primitive: Infraspinatus muscle.002
+23:28:14 | INFO: Primitives created: 1
+23:28:14 | INFO: Extracting primitive: Subscapularis muscle.001
+23:28:14 | INFO: Primitives created: 1
+23:28:14 | INFO: Extracting primitive: Supraspinatus muscle.001
+23:28:14 | INFO: Primitives created: 1
+23:28:14 | INFO: Extracting primitive: Teres minor muscle.001
+23:28:14 | INFO: Primitives created: 1
+23:28:14 | INFO: Extracting primitive: Infraspinatus muscle.001
+23:28:14 | INFO: Primitives created: 1
+23:28:14 | INFO: Extracting primitive: Teres major muscle.002
+23:28:14 | INFO: Primitives created: 1
+23:28:14 | INFO: Extracting primitive: Teres major muscle.001
+23:28:14 | INFO: Primitives created: 1
+23:28:14 | INFO: Extracting primitive: Long head of biceps brachii.002
+23:28:14 | INFO: Primitives created: 1
+23:28:14 | INFO: Extracting primitive: Short head of biceps brachii.002
+23:28:14 | INFO: Primitives created: 1
+23:28:14 | INFO: Extracting primitive: Long head of biceps brachii.001
+23:28:14 | INFO: Primitives created: 1
+23:28:14 | INFO: Extracting primitive: Short head of biceps brachii.001
+23:28:14 | INFO: Primitives created: 1
+23:28:14 | INFO: Extracting primitive: Brachialis muscle.002
+23:28:14 | INFO: Primitives created: 1
+23:28:14 | INFO: Extracting primitive: Coracobrachialis muscle.002
+23:28:14 | INFO: Primitives created: 1
+23:28:14 | INFO: Extracting primitive: Brachialis muscle.001
+23:28:14 | INFO: Primitives created: 1
+23:28:14 | INFO: Extracting primitive: Coracobrachialis muscle.001
+23:28:14 | INFO: Primitives created: 1
+23:28:14 | INFO: Extracting primitive: Medial head of triceps brachii.002
+23:28:14 | INFO: Primitives created: 1
+23:28:14 | INFO: Extracting primitive: Lateral head of triceps brachii.002
+23:28:14 | INFO: Primitives created: 1
+23:28:14 | INFO: Extracting primitive: Long head of triceps brachii.002
+23:28:14 | INFO: Primitives created: 1
+23:28:14 | INFO: Extracting primitive: Medial head of triceps brachii.001
+23:28:14 | INFO: Primitives created: 1
+23:28:14 | INFO: Extracting primitive: Lateral head of triceps brachii.001
+23:28:14 | INFO: Primitives created: 1
+23:28:14 | INFO: Extracting primitive: Long head of triceps brachii.001
+23:28:14 | INFO: Primitives created: 1
+23:28:14 | INFO: Extracting primitive: Superficial head of pronator teres.002
+23:28:14 | INFO: Primitives created: 1
+23:28:14 | INFO: Extracting primitive: Deep head of pronator teres.002
+23:28:14 | INFO: Primitives created: 1
+23:28:14 | INFO: Extracting primitive: Superficial head of pronator teres.001
+23:28:14 | INFO: Primitives created: 1
+23:28:14 | INFO: Extracting primitive: Deep head of pronator teres.001
+23:28:14 | INFO: Primitives created: 1
+23:28:14 | INFO: Extracting primitive: Humeral head of flexor carpi ulnaris.002
+23:28:14 | INFO: Primitives created: 1
+23:28:14 | INFO: Extracting primitive: Ulnar head of flexor carpi ulnaris.002
+23:28:14 | INFO: Primitives created: 1
+23:28:14 | INFO: Extracting primitive: Humeral head of flexor carpi ulnaris.001
+23:28:14 | INFO: Primitives created: 1
+23:28:14 | INFO: Extracting primitive: Ulnar head of flexor carpi ulnaris.001
+23:28:14 | INFO: Primitives created: 1
+23:28:14 | INFO: Extracting primitive: Humero-ulnar head of flexor digitorum superficialis.002
+23:28:14 | INFO: Primitives created: 1
+23:28:14 | INFO: Extracting primitive: Humero-ulnar head of flexor digitorum superficialis.001
+23:28:14 | INFO: Primitives created: 1
+23:28:14 | INFO: Extracting primitive: Flexor carpi radialis.002
+23:28:14 | INFO: Primitives created: 1
+23:28:14 | INFO: Extracting primitive: Palmaris longus muscle.002
+23:28:14 | INFO: Primitives created: 1
+23:28:14 | INFO: Extracting primitive: Flexor carpi radialis.001
+23:28:14 | INFO: Primitives created: 1
+23:28:14 | INFO: Extracting primitive: Palmaris longus muscle.001
+23:28:14 | INFO: Primitives created: 1
+23:28:14 | INFO: Extracting primitive: Radial head of flexor digitorum superficialis.002
+23:28:14 | INFO: Primitives created: 1
+23:28:14 | INFO: Extracting primitive: Flexor digitorum profundus.002
+23:28:14 | INFO: Primitives created: 1
+23:28:14 | INFO: Extracting primitive: Flexor pollicis longus.002
+23:28:14 | INFO: Primitives created: 1
+23:28:14 | INFO: Extracting primitive: Pronator quadratus.002
+23:28:14 | INFO: Primitives created: 1
+23:28:14 | INFO: Extracting primitive: Radial head of flexor digitorum superficialis.001
+23:28:14 | INFO: Primitives created: 1
+23:28:14 | INFO: Extracting primitive: Flexor digitorum profundus.001
+23:28:14 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Flexor pollicis longus.001
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Pronator quadratus.001
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Extensor digitorum.002
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Extensor digitorum.001
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Ulnar head of extensor carpi ulnaris.002
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Humeral head of extensor carpi ulnaris.002
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Ulnar head of extensor carpi ulnaris.001
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Humeral head of extensor carpi ulnaris.001
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Brachioradialis muscle.002
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | WARNING: Mesh Extensor carpi radialis longus.002 is not valid, and may be exported wrongly
+23:28:15 | INFO: Extracting primitive: Extensor carpi radialis longus.002
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Extensor carpi radialis brevis.002
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Anconeus muscle.002
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Extensor digiti minimi.002
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Brachioradialis muscle.001
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | WARNING: Mesh Extensor carpi radialis longus.001 is not valid, and may be exported wrongly
+23:28:15 | INFO: Extracting primitive: Extensor carpi radialis longus.001
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Extensor carpi radialis brevis.001
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Anconeus muscle.001
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Extensor digiti minimi.001
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Supinator.002
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Supinator.001
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Abductor pollicis longus.002
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Extensor indicis.002
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Extensor pollicis brevis.002
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Extensor pollicis longus.002
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Abductor pollicis longus.001
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Extensor indicis.001
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Extensor pollicis brevis.001
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Extensor pollicis longus.001
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Superficial head of flexor pollicis brevis.002
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Deep head of flexor pollicis brevis.002
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Superficial head of flexor pollicis brevis.001
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Deep head of flexor pollicis brevis.001
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | WARNING: Mesh Oblique head of adductor pollicis.002 is not valid, and may be exported wrongly
+23:28:15 | INFO: Extracting primitive: Oblique head of adductor pollicis.002
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Transverse head of adductor pollicis.002
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | WARNING: Mesh Oblique head of adductor pollicis.001 is not valid, and may be exported wrongly
+23:28:15 | INFO: Extracting primitive: Oblique head of adductor pollicis.001
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Transverse head of adductor pollicis.001
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Abductor pollicis brevis.002
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Opponens pollicis muscle.002
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Abductor digiti minimi of hand.002
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Flexor digiti minimi of hand.002
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Opponens digiti minimi muscle of hand.002
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Lumbrical muscles of hand.002
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Dorsal interossei muscles of hand.002
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Palmar interossei muscles.002
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Abductor pollicis brevis.001
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Opponens pollicis muscle.001
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Abductor digiti minimi of hand.001
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Flexor digiti minimi of hand.001
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Opponens digiti minimi muscle of hand.001
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Lumbrical muscles of hand.001
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Dorsal interossei muscles of hand.001
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Palmar interossei muscles.001
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Extensor retinaculum of wrist.002
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Flexor retinaculum of wrist.002
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Palmar aponeurosis.002
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Extensor retinaculum of wrist.001
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Flexor retinaculum of wrist.001
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Palmar aponeurosis.001
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Iliacus muscle.002
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Psoas major.002
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Iliacus muscle.001
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Psoas major.001
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Gluteus medius muscle.002
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Gluteus maximus muscle.002
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Gluteus minimus muscle.002
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Tensor fasciae latae.002
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Gluteus medius muscle.001
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Gluteus maximus muscle.001
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Gluteus minimus muscle.001
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Tensor fasciae latae.001
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | WARNING: Mesh Piriformis muscle.002 is not valid, and may be exported wrongly
+23:28:15 | INFO: Extracting primitive: Piriformis muscle.002
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Quadratus femoris muscle.002
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Inferior gemellus muscle.002
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Obturator internus.002
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Superior gemellus muscle.002
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | WARNING: Mesh Piriformis muscle.001 is not valid, and may be exported wrongly
+23:28:15 | INFO: Extracting primitive: Piriformis muscle.001
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Quadratus femoris muscle.001
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Inferior gemellus muscle.001
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Obturator internus.001
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Superior gemellus muscle.001
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Rectus femoris muscle.002
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Vastus lateralis muscle.002
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Vastus medialis muscle.002
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Vastus intermedius muscle.002
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Rectus femoris muscle.001
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Vastus lateralis muscle.001
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Vastus medialis muscle.001
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Vastus intermedius muscle.001
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Sartorius muscle.002
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Sartorius muscle.001
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Adductor magnus.002
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Adductor longus.002
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Pectineus muscle.002
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Adductor brevis.002
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: (Adductor minimus).002
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Gracilis muscle.002
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Obturator externus.002
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Adductor magnus.001
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Adductor longus.001
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Pectineus muscle.001
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Adductor brevis.001
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: (Adductor minimus).001
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Gracilis muscle.001
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Obturator externus.001
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Long head of biceps femoris.002
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Short head of biceps femoris.002
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Long head of biceps femoris.001
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Short head of biceps femoris.001
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Semimembranosus muscle.002
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Semitendinosus muscle.002
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Semimembranosus muscle.001
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Semitendinosus muscle.001
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Extensor digitorum longus.002
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Tendon of extensor digitorum longus.002
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Extensor digitorum longus.001
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Tendon of extensor digitorum longus.001
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Tibialis anterior muscle.002
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Fibularis tertius muscle.002
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Extensor hallucis longus.002
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Tibialis anterior muscle.001
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Fibularis tertius muscle.001
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Extensor hallucis longus.001
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Fibularis longus muscle.002
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Fibularis brevis muscle.002
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Fibularis longus muscle.001
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Fibularis brevis muscle.001
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Lateral head of gastrocnemius.002
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | WARNING: Mesh Medial head of gastrocnemius.002 is not valid, and may be exported wrongly
+23:28:15 | INFO: Extracting primitive: Medial head of gastrocnemius.002
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Calcaneal tendon.002
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Lateral head of gastrocnemius.001
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | WARNING: Mesh Medial head of gastrocnemius.001 is not valid, and may be exported wrongly
+23:28:15 | INFO: Extracting primitive: Medial head of gastrocnemius.001
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Calcaneal tendon.001
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Soleus muscle.002
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Soleus muscle.001
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Plantaris muscle.002
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Plantaris muscle.001
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Flexor digitorum longus.002
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Popliteus muscle.002
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Tibialis posterior muscle.002
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Flexor hallucis longus.002
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Flexor digitorum longus.001
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Popliteus muscle.001
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Tibialis posterior muscle.001
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Flexor hallucis longus.001
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Medial head of flexor hallucis brevis.002
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Lateral head of flexor hallucis brevis.002
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Medial head of flexor hallucis brevis.001
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Lateral head of flexor hallucis brevis.001
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Oblique head of adductor hallucis.002
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Transverse head of adductor hallucis.002
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Oblique head of adductor hallucis.001
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Transverse head of adductor hallucis.001
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Abductor digiti minimi of foot.002
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Abductor digiti minimi of foot.001
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | WARNING: Mesh Abductor hallucis.002 is not valid, and may be exported wrongly
+23:28:15 | INFO: Extracting primitive: Abductor hallucis.002
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Extensor digitorum brevis.002
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Extensor hallucis brevis.002
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Dorsal interossei muscles of foot.002
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Flexor digitorum brevis.002
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Flexor digiti minimi of foot.002
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Lumbrical muscles of foot.002
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: (Opponens digiti minimi muscle of foot).002
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Plantar interossei muscles.002
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Quadratus plantae muscle.002
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | WARNING: Mesh Abductor hallucis.001 is not valid, and may be exported wrongly
+23:28:15 | INFO: Extracting primitive: Abductor hallucis.001
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Extensor digitorum brevis.001
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Extensor hallucis brevis.001
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Dorsal interossei muscles of foot.001
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Flexor digitorum brevis.001
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Flexor digiti minimi of foot.001
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Lumbrical muscles of foot.001
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: (Opponens digiti minimi muscle of foot).001
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Plantar interossei muscles.001
+23:28:15 | INFO: Primitives created: 1
+23:28:15 | INFO: Extracting primitive: Quadratus plantae muscle.001
+23:28:15 | INFO: Primitives created: 1
+23:28:16 | INFO: Extracting primitive: Iliotibial tract.002
+23:28:16 | INFO: Primitives created: 1
+23:28:16 | INFO: Extracting primitive: Iliotibial tract.001
+23:28:16 | INFO: Primitives created: 1
+23:28:16 | INFO: Extracting primitive: Superior extensor retinaculum of ankle.002
+23:28:16 | INFO: Primitives created: 1
+23:28:16 | INFO: Extracting primitive: Inferior extensor retinaculum of ankle.002
+23:28:16 | INFO: Primitives created: 1
+23:28:16 | INFO: Extracting primitive: Plantar aponeurosis.002
+23:28:16 | INFO: Primitives created: 1
+23:28:16 | INFO: Extracting primitive: Superior extensor retinaculum of ankle.001
+23:28:16 | INFO: Primitives created: 1
+23:28:16 | INFO: Extracting primitive: Inferior extensor retinaculum of ankle.001
+23:28:16 | INFO: Primitives created: 1
+23:28:16 | INFO: Extracting primitive: Plantar aponeurosis.001
+23:28:16 | INFO: Primitives created: 1
+23:28:16 | INFO: Finished glTF 2.0 export in 4.739593744277954 s
 
-Error: Python: Traceback (most recent call last):
-  File "/usr/lib/blender/scripts/addons_core/io_scene_gltf2/__init__.py", line 1090, in execute
-    from .blender.exp import export as gltf2_blender_export
-  File "/usr/lib/blender/scripts/addons_core/io_scene_gltf2/blender/exp/export.py", line 17, in <module>
-    from . import gather as gltf2_blender_gather
-  File "/usr/lib/blender/scripts/addons_core/io_scene_gltf2/blender/exp/gather.py", line 11, in <module>
-    from . import nodes as gltf2_blender_gather_nodes
-  File "/usr/lib/blender/scripts/addons_core/io_scene_gltf2/blender/exp/nodes.py", line 15, in <module>
-    from . import tree as gltf2_blender_gather_tree
-  File "/usr/lib/blender/scripts/addons_core/io_scene_gltf2/blender/exp/tree.py", line 7, in <module>
-    import numpy as np
-ModuleNotFoundError: No module named 'numpy'
-Location: /usr/lib/blender/scripts/modules/bpy/ops.py:109
+EXPORT {'m': 168, 'o': 225, 't': 21, 'b': 222} missing [] 7993472
 Blender 5.0.1
 scripts disabled for "/tmp/za/Z-Anatomy/Startup.blend", skipping 'z-anatomy.py'
 
