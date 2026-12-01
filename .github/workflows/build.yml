@@ -1,0 +1,28 @@
+name: build-windows
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install Flask==3.0.3 pytest==8.3.3
+      - run: python build.py && cd server && python -m pytest -q
+  exe:
+    needs: test
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt pyinstaller==6.11.1
+      - run: python build.py
+      - run: pyinstaller --noconfirm --onefile --windowed --name WorkoutTracker --add-data "web;web" --paths server server/desktop.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: WorkoutTracker-windows
+          path: dist/WorkoutTracker.exe

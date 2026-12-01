@@ -1,0 +1,37 @@
+# Workout Tracker
+
+Personal tracker for a 6-day full-body plan (plates, Smith machine, dual-stack functional trainer):
+morning and evening sessions, a 160–320 daily rep target, muscle-level anatomy per exercise,
+progressive loading, weekly muscle coverage, charts and a calendar. Light / Med dark / Dark modes.
+
+## Two ways to run it, one data set
+
+| | Where the data lives | Use it for |
+|---|---|---|
+| **Claude page** (main copy) | The page's own database | Phone and any computer, live across devices |
+| **Flask desktop app** (this repo) | `Documents\WorkoutApp\workout.db` (SQLite) | Full local copy on each PC, works offline and without Claude |
+
+When the Claude page is installed as a desktop app (Claude desktop app → Install as app), it writes
+`Documents\WorkoutApp\backup.json` a few seconds after every change. The Flask app imports that file
+on start and whenever it checks for changes. You can also download a backup from the page's Settings
+and restore it in either app. If you ever stop using the Claude page, turn on **Make this PC the main
+copy** in the Flask app's Settings.
+
+## Run on Windows
+
+* **Download the exe:** Actions → latest `build-windows` run → `WorkoutTracker-windows` artifact →
+  run `WorkoutTracker.exe`. It opens in its own window.
+* **From source:** install Python 3.12, then double-click `start.cmd`.
+
+Phone on home Wi-Fi without Claude: run `set WORKOUT_HOST=0.0.0.0` before `python server\app.py`,
+then open `http://<pc-name>:8765/` on the phone and use "Add to Home Screen".
+
+## Develop
+
+The app is one HTML file built from `web/src/` (`library.js` = muscles, anatomy shapes, exercise
+library and the printed plan; `app.js` = everything else).
+
+```
+python build.py          # writes web/index.html (Flask) and dist/artifact.html (Claude page)
+cd server && python -m pytest -q
+```

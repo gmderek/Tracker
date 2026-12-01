@@ -1,0 +1,69 @@
+import json
+import os
+import tempfile
+import time
+from pathlib import Path
+
+import pytest
+
+
+@pytest.fixture()
+def client(monkeypatch):
+    home = Path(tempfile.mkdtemp())
+    monkeypatch.setenv("WORKOUT_HOME", str(home))
+    import importlib
+    import app as appmod
+    importlib.reload(appmod)
+    c = appmod.create_app().test_client()
+    c.home = home
+    c.mod = appmod
+    return c
+
+
+def backup(days):
+    return {"app": "workout", "version": 1, "config": {"repAdd": 3}, "logs": days}
+
+
+def test_health_and_empty_state(client):
+    assert client.get("/api/health").json["ok"]
+    s = client.get("/api/state").json
+    assert s["logs"] == {} and s["config"] is None
+
+
+def test_put_log_and_config_roundtrip(client):
+    client.put("/api/logs/2026-12-01", json={"entries": {"p_1": {"ex": "rdl"}}})
+    client.put("/api/config", json={"holdSec": 2})
+    s = client.get("/api/state").json
+    assert s["logs"]["2026-12-01"]["entries"]["p_1"]["ex"] == "rdl"
+    assert s["config"]["holdSec"] == 2
+
+
+def test_rejects_bad_input(client):
+    assert client.put("/api/logs/bad", json={}).status_code == 400
+    assert client.put("/api/config", data="x").status_code == 400
+    assert client.post("/api/import", json={"app": "other"}).status_code == 400
+
+
+def test_auto_import_from_backup_file(client):
+    (client.home / "backup.json").write_text(json.dumps(backup({"2026-12-01": {"bw": 250}})))
+    assert client.mod.auto_import() == "imported 1 days"
+    assert client.mod.auto_import() == "up to date"
+    assert client.get("/api/state").json["logs"]["2026-12-01"]["bw"] == 250
+
+
+def test_primary_mode_skips_import(client):
+    client.post("/api/mode", json={"mode": "primary"})
+    (client.home / "backup.json").write_text(json.dumps(backup({"2026-12-02": {}})))
+    assert client.mod.auto_import().startswith("primary")
+
+
+def test_export_matches_import_format(client):
+    client.put("/api/logs/2026-12-03", json={"notes": "ok"})
+    data = json.loads(client.get("/api/export").data)
+    assert data["app"] == "workout" and "2026-12-03" in data["logs"]
+    assert client.post("/api/import", json=data).json["days"] == 1
+
+
+def test_serves_front_end(client):
+    r = client.get("/")
+    assert r.status_code == 200 and b"Workout Tracker" in r.data
