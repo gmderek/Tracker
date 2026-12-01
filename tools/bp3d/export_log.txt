@@ -1,0 +1,75 @@
+00:00.274  blend            | Read blend: "/tmp/za/Z-Anatomy/Startup.blend"
+00:00.504  blend.doversion  | WARNING Region type 5 missing in space type "Text" (id: 9) - removing region
+00:00.538  blend.doversion  | WARNING Region type 9 missing in space type "Userpref" (id: 19) - removing region
+00:00.538  blend.doversion  | WARNING Region type 9 missing in space type "Userpref" (id: 19) - removing region
+00:01.223  depsgraph        | WARNING Dependency cycle detected:
+                            |   CUOesophagus/GEOMETRY_EVAL() depends on
+                            |   OBOesophagus-profile/TRANSFORM_FINAL() via 'Curve Bevel Transform'
+                            |   OBOesophagus-profile/TRANSFORM_SIMULATION_INIT() via 'Simulation -> Final Transform'
+                            |   OBOesophagus-profile/TRANSFORM_EVAL() via 'Transform Eval -> Simulation Init'
+                            |   OBOesophagus-profile/TRANSFORM_PARENT() via 'Eval'
+                            |   OBOesophagus-profile/TRANSFORM_LOCAL() via 'ObLocal -> ObParent'
+                            |   OBOesophagus-profile/TRANSFORM_INIT() via 'Transform Init'
+                            |   OBOesophagus/GEOMETRY_EVAL() via 'Curve Follow Parent'
+                            |   OBOesophagus/MODIFIER(Solidify) via 'modifier stack order'
+                            |   OBOesophagus/GEOMETRY_EVAL_INIT() via 'Modifier'
+                            |   CUOesophagus/GEOMETRY_EVAL_DONE() via 'Object Geometry Base Data'
+                            |   CUOesophagus/GEOMETRY_EVAL() via 'ObData Geom Eval Done'
+                            | 
+00:01.245  depsgraph        | WARNING Detected 1 dependency cycles
+Traceback (most recent call last):
+  File "/usr/lib/blender/scripts/addons_core/io_scene_gltf2/__init__.py", line 1090, in execute
+    from .blender.exp import export as gltf2_blender_export
+  File "/usr/lib/blender/scripts/addons_core/io_scene_gltf2/blender/exp/export.py", line 17, in <module>
+    from . import gather as gltf2_blender_gather
+  File "/usr/lib/blender/scripts/addons_core/io_scene_gltf2/blender/exp/gather.py", line 11, in <module>
+    from . import nodes as gltf2_blender_gather_nodes
+  File "/usr/lib/blender/scripts/addons_core/io_scene_gltf2/blender/exp/nodes.py", line 15, in <module>
+    from . import tree as gltf2_blender_gather_tree
+  File "/usr/lib/blender/scripts/addons_core/io_scene_gltf2/blender/exp/tree.py", line 7, in <module>
+    import numpy as np
+ModuleNotFoundError: No module named 'numpy'
+01:39.478  bpy.rna          | ERROR Python script error in EXPORT_SCENE_OT_gltf.execute
+Traceback (most recent call last):
+  File "/home/runner/work/Workout/Workout/tools/blend_export.py", line 95, in <module>
+    bpy.ops.export_scene.gltf(filepath=os.path.abspath("web/anatomy/body.glb"), export_format="GLB", export_apply=True,
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        export_materials="NONE", export_texcoords=False, export_normals=True, export_animations=False, export_skins=False,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        export_morph=False, export_yup=True, export_draco_mesh_compression_enable=True, export_draco_mesh_compression_level=7,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        export_draco_position_quantization=12, export_draco_normal_quantization=8)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/blender/scripts/modules/bpy/ops.py", line 109, in __call__
+    ret = _op_call(self.idname_py(), kw)
+RuntimeError: Error: Python: Traceback (most recent call last):
+  File "/usr/lib/blender/scripts/addons_core/io_scene_gltf2/__init__.py", line 1090, in execute
+    from .blender.exp import export as gltf2_blender_export
+  File "/usr/lib/blender/scripts/addons_core/io_scene_gltf2/blender/exp/export.py", line 17, in <module>
+    from . import gather as gltf2_blender_gather
+  File "/usr/lib/blender/scripts/addons_core/io_scene_gltf2/blender/exp/gather.py", line 11, in <module>
+    from . import nodes as gltf2_blender_gather_nodes
+  File "/usr/lib/blender/scripts/addons_core/io_scene_gltf2/blender/exp/nodes.py", line 15, in <module>
+    from . import tree as gltf2_blender_gather_tree
+  File "/usr/lib/blender/scripts/addons_core/io_scene_gltf2/blender/exp/tree.py", line 7, in <module>
+    import numpy as np
+ModuleNotFoundError: No module named 'numpy'
+Location: /usr/lib/blender/scripts/modules/bpy/ops.py:109
+
+Error: Python: Traceback (most recent call last):
+  File "/usr/lib/blender/scripts/addons_core/io_scene_gltf2/__init__.py", line 1090, in execute
+    from .blender.exp import export as gltf2_blender_export
+  File "/usr/lib/blender/scripts/addons_core/io_scene_gltf2/blender/exp/export.py", line 17, in <module>
+    from . import gather as gltf2_blender_gather
+  File "/usr/lib/blender/scripts/addons_core/io_scene_gltf2/blender/exp/gather.py", line 11, in <module>
+    from . import nodes as gltf2_blender_gather_nodes
+  File "/usr/lib/blender/scripts/addons_core/io_scene_gltf2/blender/exp/nodes.py", line 15, in <module>
+    from . import tree as gltf2_blender_gather_tree
+  File "/usr/lib/blender/scripts/addons_core/io_scene_gltf2/blender/exp/tree.py", line 7, in <module>
+    import numpy as np
+ModuleNotFoundError: No module named 'numpy'
+Location: /usr/lib/blender/scripts/modules/bpy/ops.py:109
+Blender 5.0.1
+scripts disabled for "/tmp/za/Z-Anatomy/Startup.blend", skipping 'z-anatomy.py'
+
+Blender quit
