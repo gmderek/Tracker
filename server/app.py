@@ -122,8 +122,7 @@ def create_app() -> Flask:
 
     @app.get("/anatomy/<path:name>")
     def anatomy(name):
-        mt = "model/gltf-binary" if name.endswith(".glb") else None
-        return send_from_directory(WEB / "anatomy", name, mimetype=mt, max_age=86400)
+        return send_from_directory(WEB / "anatomy", name, max_age=86400)
 
     @app.get("/api/health")
     def health():

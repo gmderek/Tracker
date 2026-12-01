@@ -2,7 +2,7 @@
    2D "labelled atlas" figures (own vector art): real 7.5-head proportions, shaded muscles with
    fibre striations, cream tendons/fascia, deep layer, zoom viewer with labels.
    3D view: Z-Anatomy muscle atlas (CC BY-SA 4.0, built on BodyParts3D, CC BY 4.0, DBCLS),
-   web/anatomy/body.glb, loaded on demand with three.js.                                     */
+   web/anatomy/body.gltf.json, loaded on demand with three.js.                                     */
 const SVGNS = "http://www.w3.org/2000/svg";
 
 /* old 12-head drawing -> 7.5 heads (chin 1, nipples 2, navel 3, crotch 4, knee ~5.7, soles 7.5) */
@@ -190,6 +190,7 @@ function zoomMode(mode){
   const tools = document.querySelector("#zov .zt");
   const info = document.getElementById("zinfo");
   if (mode==="3d"){
+    ZV.st.onwheel = ZV.st.onpointerdown = ZV.st.onpointermove = ZV.st.onpointerup = ZV.st.onpointercancel = null; ZV.svg = null;
     tools.innerHTML = `<button class="btn sm" data-z="front">Front</button><button class="btn sm" data-z="back">Back</button><button class="btn sm" data-z="side">Side</button>`;
     info.innerHTML = `Drag to turn, scroll or pinch to zoom, right-drag or two fingers to move. Tap a muscle to name it. <span class="sub">Model: Z-Anatomy (CC BY-SA 4.0) / BodyParts3D (CC BY 4.0).</span>`;
     ZV.st.innerHTML = `<div class="sub" style="padding:20px">Loading 3D model…</div>`;
@@ -296,7 +297,7 @@ document.addEventListener("keydown", e => { if (e.key==="Escape" && ZV) closeZoo
 addEventListener("resize", () => { if (ZV && ZV.svg){ ZV.vb = zFit(ZV.full); zApply(); } });
 
 /* ---------- 3D (three.js + Z-Anatomy model, loaded on first use) ---------- */
-const A3URL = "anatomy/body.glb";
+const A3URL = "anatomy/body.gltf.json";
 let A3LIB = null;
 function load3D(){
   if (!A3LIB) A3LIB = (async () => {
@@ -314,7 +315,7 @@ function a3Colors(){
 }
 function a3Paint(THREE, root, hit){
   const C = a3Colors(), mats = {};
-  const mat = c => mats[c] || (mats[c] = new THREE.MeshStandardMaterial({color:c, roughness:.62, metalness:0}));
+  const mat = c => mats[c] || (mats[c] = new THREE.MeshStandardMaterial({color:c, roughness:.62, metalness:0, side:THREE.DoubleSide}));
   root.traverse(o => { if (!o.isMesh) return; const p = o.name.split("__");
     let c = C[0], l = 0;
     if (p[0]==="m"){ l = hit[p[1]]||0; c = C[l]; } else if (p[0]==="t") c = C.t; else if (p[0]==="b") c = C.b;

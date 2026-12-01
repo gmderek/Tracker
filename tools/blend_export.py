@@ -8,8 +8,10 @@ Node names: m__<appId>__<side>  (muscles the app tracks)
 import bpy, json, os, re
 
 MAP = {
- "scm":["Sternocleidomastoid muscle"], "trapU":["Descending part of trapezius muscle"], "trapM":["Transverse part of trapezius muscle"],
- "trapL":["Ascending part of trapezius muscle"], "deltA":["Clavicular part of deltoid muscle"], "deltL":["Acromial part of deltoid muscle"],
+ "scm":["Sternocleidomastoid muscle"],
+ # Z-Anatomy's "Ascending part" mesh is the upper (neck) trapezius and "Descending part" the lower one (checked in the 3D view)
+ "trapU":["Ascending part of trapezius muscle"], "trapM":["Transverse part of trapezius muscle"],
+ "trapL":["Descending part of trapezius muscle"], "deltA":["Clavicular part of deltoid muscle"], "deltL":["Acromial part of deltoid muscle"],
  "deltP":["Scapular spinal part of deltoid muscle"], "supra":["Supraspinatus muscle"], "infra":["Infraspinatus muscle"], "terMin":["Teres minor muscle"],
  "subscap":["Subscapularis muscle"], "terMaj":["Teres major muscle"], "rhom":["Rhomboid major muscle","Rhomboid minor muscle"],
  "lat":["Latissimus dorsi muscle"], "pecC":["Clavicular head of pectoralis major muscle"],

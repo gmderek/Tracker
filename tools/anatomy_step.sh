@@ -8,6 +8,6 @@ cd $GITHUB_WORKSPACE && blender -b /tmp/za/Z-Anatomy/Startup.blend --python tool
 grep -E "EXPORT|Error|Traceback" -A5 tools/bp3d/export_log.txt | head -40
 npm i --no-save @gltf-transform/core@4 @gltf-transform/extensions@4 @gltf-transform/functions@4 @gltf-transform/cli@4 meshoptimizer
 node tools/compress_glb.mjs web/anatomy/body.glb web/anatomy/body.json /tmp/named.glb
-npx gltf-transform meshopt /tmp/named.glb web/anatomy/body.glb --level high
+npx gltf-transform meshopt /tmp/named.glb /tmp/body.glb --level high && node tools/glb_to_json.mjs /tmp/body.glb web/anatomy/body.gltf.json && rm -f web/anatomy/body.glb
 ls -la web/anatomy
 true

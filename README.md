@@ -39,4 +39,4 @@ cd server && python -m pytest -q
 ## Anatomy figures
 
 * 2D atlas: own vector art in `web/src/anatomy.js` (7.5-head proportions, striations, tendons, labels, deep layer, zoom viewer).
-* 3D view: `web/anatomy/body.glb`, derived from Z-Anatomy (CC BY-SA 4.0), itself based on BodyParts3D (CC BY 4.0, DBCLS). See `web/anatomy/LICENSE.txt`. Rebuild with the manual `anatomy-models` workflow. three.js 0.160 loads from jsDelivr the first time 3D is opened.
+* 3D view: `web/anatomy/body.gltf.json`, derived from Z-Anatomy (CC BY-SA 4.0), itself based on BodyParts3D (CC BY 4.0, DBCLS). See `web/anatomy/LICENSE.txt`. Rebuild with the manual `anatomy-models` workflow. three.js 0.160 loads from jsDelivr the first time 3D is opened.
