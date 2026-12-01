@@ -1,0 +1,23 @@
+00:00.473  blend            | Read blend: "/tmp/za/Z-Anatomy/Startup.blend"
+00:00.823  blend.doversion  | WARNING Region type 5 missing in space type "Text" (id: 9) - removing region
+00:00.868  blend.doversion  | WARNING Region type 9 missing in space type "Userpref" (id: 19) - removing region
+00:00.868  blend.doversion  | WARNING Region type 9 missing in space type "Userpref" (id: 19) - removing region
+00:01.949  depsgraph        | WARNING Dependency cycle detected:
+                            |   CUOesophagus/GEOMETRY_EVAL() depends on
+                            |   OBOesophagus-profile/TRANSFORM_FINAL() via 'Curve Bevel Transform'
+                            |   OBOesophagus-profile/TRANSFORM_SIMULATION_INIT() via 'Simulation -> Final Transform'
+                            |   OBOesophagus-profile/TRANSFORM_EVAL() via 'Transform Eval -> Simulation Init'
+                            |   OBOesophagus-profile/TRANSFORM_PARENT() via 'Eval'
+                            |   OBOesophagus-profile/TRANSFORM_LOCAL() via 'ObLocal -> ObParent'
+                            |   OBOesophagus-profile/TRANSFORM_INIT() via 'Transform Init'
+                            |   OBOesophagus/GEOMETRY_EVAL() via 'Curve Follow Parent'
+                            |   OBOesophagus/MODIFIER(Solidify) via 'modifier stack order'
+                            |   OBOesophagus/GEOMETRY_EVAL_INIT() via 'Modifier'
+                            |   CUOesophagus/GEOMETRY_EVAL_DONE() via 'Object Geometry Base Data'
+                            |   CUOesophagus/GEOMETRY_EVAL() via 'ObData Geom Eval Done'
+                            | 
+00:01.965  depsgraph        | WARNING Detected 1 dependency cycles
+Blender 5.0.1
+scripts disabled for "/tmp/za/Z-Anatomy/Startup.blend", skipping 'z-anatomy.py'
+
+Blender quit
