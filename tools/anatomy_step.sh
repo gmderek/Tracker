@@ -1,11 +1,9 @@
 #!/usr/bin/env bash
+# Build web/anatomy/body.glb from Z-Anatomy (CC BY-SA 4.0)
 set -x
-mkdir -p tools/bp3d
+mkdir -p tools/bp3d web/anatomy
 sudo apt-get update -qq && sudo apt-get install -y -qq blender p7zip-full > /dev/null
-blender --version | head -2 > tools/bp3d/blender_version.txt
-cd /tmp && git clone --depth 1 https://github.com/Z-Anatomy/Models-of-human-anatomy.git za
-cd za && 7z x -y Z-Anatomy.zip > /dev/null; find . -name "*.blend" -printf "%s %p\n" > $GITHUB_WORKSPACE/tools/bp3d/blend_files.txt
-B=$(find . -name "*.blend" | head -1)
-cd $GITHUB_WORKSPACE && OUT=tools/bp3d/blend_objects.tsv blender -b "/tmp/za/$B" --python tools/blend_list.py > tools/bp3d/blender_log.txt 2>&1
-tail -20 tools/bp3d/blender_log.txt; wc -l tools/bp3d/blend_objects.tsv
+cd /tmp && git clone --depth 1 https://github.com/Z-Anatomy/Models-of-human-anatomy.git za && cd za && 7z x -y Z-Anatomy.zip > /dev/null
+cd $GITHUB_WORKSPACE && blender -b /tmp/za/Z-Anatomy/Startup.blend --python tools/blend_export.py > tools/bp3d/export_log.txt 2>&1
+grep -E "EXPORT|Error|Traceback" -A5 tools/bp3d/export_log.txt | head -40; ls -la web/anatomy
 true
