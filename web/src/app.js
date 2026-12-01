@@ -24,6 +24,7 @@ const DEFAULT_CFG = {
   units:"lb", inc:{plates:2.5,smith:5,cable:5,body:0},
   painHold:true, painThreshold:4, painDrop:10,
   minReps:160, maxReps:320, warnOver:true,
+  autoScale:true, scaleEveryWeek:false, amTarget:120, pmTarget:120, scaleMin:5, scaleMax:25,
   countSides:true, holdSec:2, trepsEst:12,
   topUp:true, swapBack:true, swapHip:true, dailyHip:true, askStart:true, floorNote:true,
   plan:null, custom:{}
@@ -87,15 +88,42 @@ function dayItems(date){
     for (const it of day.items) out.push({key:"p_"+it.uid, it});
   } else if (S.cfg.dailyHip) out.push({key:"hipdaily", it:{uid:"hipdaily",ex:"hip_flow",ses:"am",sets:1,lo:5,hi:10,mode:"time"}, daily:true});
   for (const k in (log.entries||{})){ const e = log.entries[k]; if (e.extra) out.push({key:k, it:{uid:k,ex:e.ex,ses:e.ses,sets:e.ps,lo:e.plo,hi:e.phi,mode:e.mode}, extra:true}); }
-  return out.map(o=>{
+  const rows = out.map(o=>{
     const e = (log.entries||{})[o.key];
     const ses = (e && e.ses) || o.it.ses;
     const r = o.extra ? {ex:o.it.ex,orig:null} : resolveEx(o.it.ex, o.it.noSwap || (e&&e.noSwap));
     const it = Object.assign({}, o.it, {ex:r.ex, ses});
     if (r.orig){ const E = LIB[r.ex]; if (E.mode !== (o.it.mode||LIB[r.orig].mode)) Object.assign(it, {mode:E.mode, sets:E.sets, lo:E.lo, hi:E.hi}); }
-    const p = presc(it, week);
-    return Object.assign(o, {it, e, ses, orig:r.orig, why:r.why, p, planned: plannedReps(it,p), done: doneReps(e)});
+    return Object.assign(o, {it, e, ses, orig:r.orig, why:r.why});
   });
+  const every = S.cfg.autoScale && S.cfg.scaleEveryWeek && pd>=1;
+  if (every) for (const o of rows) if (o.it.mode==="reps"||o.it.mode==="hold"){ const p0 = presc(o.it, week); o.it.sets = p0.sets; o.it.lo = p0.target; o.it.hi = Math.max(p0.target, o.it.hi); }
+  if (S.cfg.autoScale && pd>=1) for (const ses of ["am","pm"]) scaleSession(rows.filter(x=>x.ses===ses && !(x.e&&x.e.skip)), ses==="am"?S.cfg.amTarget:S.cfg.pmTarget);
+  return rows.map(o=>{ const p = presc(o.it, every && (o.it.mode==="reps"||o.it.mode==="hold") ? 1 : week); return Object.assign(o, {p, planned: plannedReps(o.it,p), done: doneReps(o.e)}); });
+}
+/* Scale week-1 reps (and hold seconds) so a session's planned total equals its target.
+   Week rules apply afterwards: week 2 adds reps on top, week 4 drops a set. */
+function scaleSession(rows, target){
+  const c = S.cfg; const items = []; let fixed = 0;
+  for (const x of rows){ const it = x.it; const m = mult(it.ex);
+    if (it.mode==="reps") items.push({x, unit:it.sets*m, val:+it.lo, lo:c.scaleMin, hi:c.scaleMax, step:1});
+    else if (it.mode==="hold") items.push({x, unit:it.sets*m, val:Math.floor(+it.lo/c.holdSec), lo:Math.ceil(10/c.holdSec), hi:Math.floor(90/c.holdSec), step:1});
+    else fixed += plannedReps(it, presc(it,1)); }
+  if (!items.length || !(target>0)) return;
+  const T = target - fixed; const base = items.reduce((a,i)=>a+i.unit*i.val,0); if (base<=0 || T<=0) return;
+  const f = T/base; const clamp = (v,i)=>Math.max(i.lo, Math.min(i.hi, v));
+  for (const i of items) i.nv = clamp(Math.round(i.val*f), i);
+  let diff = T - items.reduce((a,i)=>a+i.unit*i.nv,0);
+  for (let guard=0; guard<300 && diff!==0; guard++){
+    const dir = Math.sign(diff);
+    const ok = items.filter(i=>i.unit<=Math.abs(diff) && clamp(i.nv+dir,i)!==i.nv).sort((a,b)=>b.unit-a.unit);
+    if (!ok.length) break; ok[0].nv += dir; diff -= dir*ok[0].unit; }
+  /* close a small remainder by moving one item up and another down */
+  if (diff!==0) outer: for (const a of items) for (const b of items){ if (a===b) continue;
+    if (a.unit-b.unit===diff && clamp(a.nv+1,a)!==a.nv && clamp(b.nv-1,b)!==b.nv){ a.nv++; b.nv--; diff=0; break outer; }
+    if (b.unit-a.unit===diff && clamp(a.nv-1,a)!==a.nv && clamp(b.nv+1,b)!==b.nv){ a.nv--; b.nv++; diff=0; break outer; } }
+  for (const i of items){ const it = i.x.it; const nv = it.mode==="hold" ? i.nv*c.holdSec : i.nv;
+    if (nv !== +it.lo){ i.x.scaledFrom = `${it.sets} × ${it.lo}${it.hi>it.lo?"–"+it.hi:""}${it.mode==="hold"?" s":""}`; it.lo = nv; it.hi = nv; } }
 }
 function dayTotals(date){
   const items = dayItems(date); const t = {am:0,pm:0,planAm:0,planPm:0};
@@ -270,7 +298,7 @@ function ringSvg(t){
 function ringInfo(t){
   const st = t.total>S.cfg.maxReps ? `<div class="bad">Over your ${S.cfg.maxReps} ceiling. Consider stopping for today.</div>` :
     t.total>=S.cfg.minReps ? `<div class="sub okc">In your ${S.cfg.minReps}–${S.cfg.maxReps} target</div>` : `<div class="sub">${S.cfg.minReps-t.total} to reach ${S.cfg.minReps}</div>`;
-  return `<div><div class="sub"><i class="lv" style="background:var(--ink)"></i>Morning <b>${t.am}</b> of ${t.planAm}</div><div class="sub"><i class="lv" style="background:var(--p)"></i>Evening <b>${t.pm}</b> of ${t.planPm}</div><div class="sub">Planned ${t.plan} · target ${S.cfg.minReps}–${S.cfg.maxReps}</div>${st}</div>`;
+  return `<div><div class="sub"><i class="lv" style="background:var(--ink)"></i>Morning <b>${t.am}</b> of ${t.planAm}</div><div class="sub"><i class="lv" style="background:var(--p)"></i>Evening <b>${t.pm}</b> of ${t.planPm}</div><div class="sub">Planned ${t.plan} · day ${S.cfg.minReps}–${S.cfg.maxReps}</div>${st}</div>`;
 }
 function vToday(){
   const date = S.date, {week,cycle} = weekInfo(date), pd = planDayFor(date), log = S.logs[date]||{};
@@ -293,7 +321,7 @@ function vToday(){
   if (pd===0) html += `<div class="card" style="margin-bottom:10px"><h2>Rest day</h2><div class="sub">Walk, stretch, recover. You can still log anything below or pick a plan day above.</div></div>`;
   for (const ses of ["am","pm"]){
     const list = items.filter(x=>x.ses===ses);
-    html += `<div class="sess-h"><h2>${ses==="am"?"Morning":"Evening"}</h2><span class="sub" id="st-${ses}">${t[ses]} of ${t[ses==="am"?"planAm":"planPm"]} reps</span></div>`;
+    html += `<div class="sess-h"><h2>${ses==="am"?"Morning":"Evening"}</h2><span class="sub" id="st-${ses}">${t[ses]} of ${t[ses==="am"?"planAm":"planPm"]} reps${S.cfg.autoScale&&pd?` · target ${ses==="am"?S.cfg.amTarget:S.cfg.pmTarget}`:""}</span></div>`;
     html += list.map(exCard).join("") || `<div class="sub" style="margin-bottom:8px">Nothing planned.</div>`;
     if (ses==="pm") html += topUpHtml(date, t, items);
     html += `<button class="btn" data-act="addEx" data-ses="${ses}">+ Add exercise to ${ses==="am"?"morning":"evening"}</button>`;
@@ -326,7 +354,7 @@ function exCard(x){
   const sw = sug ? (sug.w!=null ? `<div class="why">Suggested <b>${sug.w} ${esc(S.cfg.units)}</b> · ${esc(sug.why)}</div>` : needStart ? `<div class="warn">First time: enter a starting weight. Pick something you could lift for ${x.p.target+3} reps.</div>` : "") : "";
   return `<div class="ex${isDone(e)?" done":""}${skip?" skip":""}" id="ex-${x.key}"><div class="ex-h">${miniFig(x.it.ex)}
    <div><button class="ex-name" data-act="detail" data-ex="${esc(x.it.ex)}">${esc(E.n)}</button>${x.extra?` <span class="tag">added today</span>`:""}
-    <div class="presc">${esc(x.p.txt)}${E.side?" each side":""} · ${esc(EQ[E.eq]||E.eq)}${floor}</div>${swap}${sw}<div>${chips(E.m,5)}</div></div>
+    <div class="presc">${esc(x.p.txt)}${E.side?" each side":""} · ${esc(EQ[E.eq]||E.eq)}${floor}${x.scaledFrom?` · <span class="tag" title="Auto-scaled to hit your session target">scaled from ${esc(x.scaledFrom)}</span>`:""}</div>${swap}${sw}<div>${chips(E.m,5)}</div></div>
    <div style="display:grid;gap:4px;justify-items:end"><select data-act="exmenu" data-k="${x.key}" aria-label="Exercise options" style="width:44px;min-height:32px;padding:0"><option value="">⋯</option>
      <option value="detail">Anatomy and details</option><option value="related">Add related exercise</option><option value="move">Move to ${x.ses==="am"?"evening":"morning"}</option>
      <option value="${skip?"unskip":"skip"}">${skip?"Un-skip today":"Skip today"}</option>${x.extra?`<option value="delx">Remove from today</option>`:x.daily?"":`<option value="rmplan">Remove from plan</option>`}</select></div></div>
@@ -504,6 +532,11 @@ function vSettings(){
    ${tog("warnOver","Warn past the daily ceiling")}</div>
   <div class="card"><h2>Reps and swaps</h2>
    ${num("minReps","Daily target, minimum")}${num("maxReps","Daily target, ceiling")}
+   ${tog("autoScale","Auto-scale exercises to session targets","Adjusts reps per set (and hold seconds) so each session's plan adds up to its target. Week 2 adds reps on top; week 4 drops a set.")}
+   ${tog("scaleEveryWeek","Hold the targets every week","On: totals stay exactly on target in weeks 2–4 too, and progress comes from weight. Off: week 2 goes over, week 4 deload goes under.")}
+   ${num("amTarget","Morning target (reps)")}${num("pmTarget","Evening target (reps)")}
+   <div class="sr"><span class="sub">Morning + evening = <b>${(+c.amTarget)+(+c.pmTarget)}</b>${(+c.amTarget)+(+c.pmTarget)<c.minReps||(+c.amTarget)+(+c.pmTarget)>c.maxReps?` <span class="gap">outside your ${c.minReps}–${c.maxReps} day</span>`:` <span class="okc">inside your ${c.minReps}–${c.maxReps} day</span>`}</span><span></span></div>
+   ${num("scaleMin","Scaled reps per set, at least")}${num("scaleMax","Scaled reps per set, at most")}
    ${tog("countSides","Count both sides","3 × 12 each leg = 72 reps")}${num("holdSec","Holds: seconds per rep",1,"s")}${num("trepsEst","Timed circuit: reps planned per block")}
    ${tog("topUp","Suggest top-ups when a day plans under target")}
    ${tog("swapBack","Back-friendly swaps","No bending over: Romanian deadlift, one-arm plate row, rack pull, plate swing")}
@@ -701,7 +734,7 @@ document.addEventListener("change", ev=>{
   else if (a==="chartex"){ S.chartEx = b.value; render(); }
   else if (a==="cfg"){ const path = b.dataset.k.split("."); let o = S.cfg; for (let i=0;i<path.length-1;i++) o = o[path[i]];
     const v = b.dataset.t==="b" ? b.checked : b.dataset.t==="n" ? (b.value===""?0:+b.value) : b.value; o[path[path.length-1]] = v; saveCfg();
-    if (["weekMode","units"].includes(path[0])) render(); }
+    if (["weekMode","units","amTarget","pmTarget","autoScale","scaleEveryWeek"].includes(path[0])) render(); }
   else if (a==="pedit"){ render(); }
   else if (a==="ceq"){ S.modal.ceq = b.value; }
   else if (a==="cmode"){ S.modal.cmode = b.value; }
