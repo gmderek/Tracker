@@ -1,8 +1,6 @@
 name: anatomy-models
+# Rebuilds web/anatomy/body.glb from Z-Anatomy. Manual only: Actions > anatomy-models > Run workflow.
 on:
-  push:
-    branches: [anatomy-3d]
-    paths: [tools/**, .github/workflows/anatomy.yml]
   workflow_dispatch:
 jobs:
   build:

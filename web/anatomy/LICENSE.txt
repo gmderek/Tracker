@@ -1,0 +1,9 @@
+body.glb — muscle, tendon and bone meshes for the Workout Tracker 3D view.
+
+Derived from Z-Anatomy, the libre 3D atlas of anatomy (https://www.z-anatomy.com),
+licensed CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/), which is based on
+BodyParts3D, © The Database Center for Life Science, licensed CC BY 4.0.
+
+Changes: selected muscles, tendons and bones; reduced polygon count; renamed nodes;
+meshopt-compressed. This file is shared under CC BY-SA 4.0.
+Rebuild: .github/workflows/anatomy.yml (tools/blend_export.py, tools/compress_glb.mjs).

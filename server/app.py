@@ -120,6 +120,11 @@ def create_app() -> Flask:
     def icon():
         return send_from_directory(WEB, "icon.svg", mimetype="image/svg+xml")
 
+    @app.get("/anatomy/<path:name>")
+    def anatomy(name):
+        mt = "model/gltf-binary" if name.endswith(".glb") else None
+        return send_from_directory(WEB / "anatomy", name, mimetype=mt, max_age=86400)
+
     @app.get("/api/health")
     def health():
         with connect() as con:

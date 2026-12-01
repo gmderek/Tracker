@@ -27,7 +27,7 @@ const DEFAULT_CFG = {
   autoScale:true, scaleEveryWeek:false, amTarget:120, pmTarget:120, scaleMin:5, scaleMax:25,
   countSides:true, holdSec:2, trepsEst:12,
   topUp:true, swapBack:true, swapHip:true, dailyHip:true, askStart:true, floorNote:true,
-  plan:null, custom:{}
+  plan:null, custom:{}, view3d:{}
 };
 const S = { cfg: clone(DEFAULT_CFG), logs:{}, view:"today", date: todayStr(), ready:false, store:null, month:null,
   range:30, chartEx:"smith_squat", covOpen:{}, atlasSel:null, layers:{deep:true,bone:true,joint:true}, backup:{state:"off"} };
@@ -248,26 +248,6 @@ async function writeBackup(){
   if (S.view==="settings") render();
 }
 
-/* ======================= anatomy figure ======================= */
-function fig(view, hit, o){
-  o = o||{};
-  const fill = l => l===3?"var(--p)":l===2?"var(--s)":l===1?"var(--st)":"var(--idle)";
-  let sup="", deep="";
-  for (const [id,v,d,p] of SH){ if (v!==view) continue; const l = hit[id]||0;
-    if (d){ if (o.deep) deep += `<path class="d" data-m="${id}" d="${p}"${l?` style="fill:${fill(l)};fill-opacity:.6;stroke:var(--p)"`:""}><title>${esc(MU[id][0])} (deep)</title></path>`; }
-    else sup += `<path class="m" data-m="${id}" d="${p}" fill="${fill(l)}"><title>${esc(MU[id][0])}</title></path>`; }
-  const lines = view==="f" ? `<path class="line" d="M148,195 L133,195 M148,220 L133,220 M148,245 L133,245"/>` : "";
-  const half = `<path class="sil" d="${SIL}"/>${sup}${lines}${o.bone?`<path class="bone" d="${BONES[view]}"/>`:""}${deep}`;
-  let out = `<g>${half}</g><g transform="translate(300,0) scale(-1,1)">${half}</g><circle class="sil" cx="150" cy="46" r="25"/><rect x="138" y="68" width="24" height="26" fill="var(--sil)"/>`;
-  if (o.bone && view==="b") for (let y=74;y<=290;y+=10) out += `<rect x="146" y="${y}" width="8" height="7" rx="2" fill="none" stroke="var(--bone)" stroke-width="1"/>`;
-  if (o.joints){ const c = l => l>=2?"var(--bad)":l===1?"var(--amb)":"var(--ok)"; const J=o.joints;
-    const dot=(x,y,l)=>`<circle cx="${x}" cy="${y}" r="8" fill="${c(l)}" stroke="var(--card)" stroke-width="2.5"/>`;
-    out += dot(118,300,J.hip)+dot(182,300,J.hip)+dot(116,476,J.knee)+dot(184,476,J.knee)+dot(92,108,J.shoulder)+dot(208,108,J.shoulder);
-    if (view==="b") out += dot(150,262,J.back); }
-  const lab = o.mini ? "" : `<text x="150" y="642" text-anchor="middle" font-size="14" fill="var(--mute)">${view==="f"?"Front":"Back"}</text>`;
-  return `<svg viewBox="40 10 220 ${o.mini?625:640}" role="img" aria-label="${view==="f"?"Front":"Back"} muscle view">${out}${lab}</svg>`;
-}
-const miniFig = ex => { const E = LIB[ex]; const h = E ? E.m : {}; return `<svg class="mini" viewBox="0 0 120 130" data-act="detail" data-ex="${esc(ex)}" aria-label="Muscle preview"><g transform="scale(.2) translate(-40,-10)">${fig("f",h,{mini:1}).replace(/^<svg[^>]*>|<\/svg>$/g,"")}</g><g transform="translate(58,0) scale(.2) translate(-40,-10)">${fig("b",h,{mini:1}).replace(/^<svg[^>]*>|<\/svg>$/g,"")}</g></svg>`; };
 const chips = (m, max) => Object.keys(m).sort((a,b)=>m[b]-m[a]).slice(0,max||99).map(k=>`<span class="chip l${m[k]}">${esc(MU[k][0])}</span>`).join("");
 const jointTags = E => ["hip","knee","back","shoulder"].filter(k=>E.j[k]>=1).map(k=>`<span class="tag j">${k==="back"?"low back":k} ${E.j[k]>=2?"high":"med"}</span>`).join("");
 
@@ -352,7 +332,7 @@ function exCard(x){
   const swap = x.orig ? `<div class="swapnote">Replaces ${esc(LIB[x.orig].n)} (${x.why==="back"?"back-friendly":"hip"} swap) · <button class="btn ghost sm" data-act="noswap" data-k="${x.key}">Use original today</button></div>` : "";
   const floor = E.floor && S.cfg.floorNote ? ` · <span class="swapnote">floor: chair nearby to get up</span>` : "";
   const sw = sug ? (sug.w!=null ? `<div class="why">Suggested <b>${sug.w} ${esc(S.cfg.units)}</b> · ${esc(sug.why)}</div>` : needStart ? `<div class="warn">First time: enter a starting weight. Pick something you could lift for ${x.p.target+3} reps.</div>` : "") : "";
-  return `<div class="ex${isDone(e)?" done":""}${skip?" skip":""}" id="ex-${x.key}"><div class="ex-h">${miniFig(x.it.ex)}
+  return `<div class="ex${isDone(e)?" done":""}${skip?" skip":""}" id="ex-${x.key}"><div class="ex-h"><div class="minibox">${miniFig(x.it.ex,{allow3d:1})}<span class="seg v3"><button class="${use3D(x.it.ex)?"":"on"}" data-act="v3d" data-ex="${esc(x.it.ex)}" data-v="0" aria-label="2D atlas">2D</button><button class="${use3D(x.it.ex)?"on":""}" data-act="v3d" data-ex="${esc(x.it.ex)}" data-v="1" aria-label="3D model">3D</button></span></div>
    <div><button class="ex-name" data-act="detail" data-ex="${esc(x.it.ex)}">${esc(E.n)}</button>${x.extra?` <span class="tag">added today</span>`:""}
     <div class="presc">${esc(x.p.txt)}${E.side?" each side":""} · ${esc(EQ[E.eq]||E.eq)}${floor}${x.scaledFrom?` · <span class="tag" title="Auto-scaled to hit your session target">scaled from ${esc(x.scaledFrom)}</span>`:""}</div>${swap}${sw}<div>${chips(E.m,5)}</div></div>
    <div style="display:grid;gap:4px;justify-items:end"><select data-act="exmenu" data-k="${x.key}" aria-label="Exercise options" style="width:44px;min-height:32px;padding:0"><option value="">⋯</option>
@@ -557,6 +537,9 @@ function vSettings(){
      ${S.upd && !S.upd.token ? `<div class="sr"><span>GitHub token for updates<div class="sub">One-time setup. Create a fine-grained token with read-only Contents access to the Workout repo, then paste it here. It's stored only on this PC.</div></span><span class="row" style="gap:4px"><input type="text" id="updTok" placeholder="github_pat_…" style="width:170px"><button class="btn sm" data-act="updtok">Save</button></span></div>` : ""}
      <div class="sr"><span>Make this PC the main copy<div class="sub">Stops loading backup.json from the Claude page. Use only if you stop using the Claude page.</div></span><input type="checkbox" class="sw" data-act="pcmode" ${S.health.mode==="primary"?"checked":""} aria-label="Make this PC the main copy"></div></div>` : ""}
    <div id="restoreMsg"></div></div>
+  <div class="card"><h2>About the anatomy figures</h2>
+   <div class="sub">2D atlas: drawn for this app. Tap the small figure beside an exercise to zoom; switch an exercise to 3D with its 2D/3D buttons.<br>
+   3D model: Z-Anatomy, the libre 3D atlas of anatomy (CC BY-SA 4.0), based on BodyParts3D © The Database Center for Life Science (CC BY 4.0). The model file is shared under CC BY-SA 4.0.</div></div>
   </div>`;
 }
 
@@ -577,7 +560,8 @@ function detailHtml(ex){
    <h2 style="padding-right:40px">${esc(E.n)}</h2><div class="sub">${esc(EQ[E.eq]||E.eq)} · ${E.mode==="hold"?"hold":E.mode==="time"?"timed":"reps"}${E.side?" · each side":""}${E.floor?" · floor":""}${E.bend?" · bends forward":""}${E.custom?" · your exercise":""}</div>
    <div class="row" style="margin:8px 0"><span class="sub">Layers</span>${["deep","bone","joint"].map(k=>`<label class="sub row" style="gap:4px"><input type="checkbox" data-act="layer" data-l="${k}"${L[k]?" checked":""}>${k==="deep"?"deep muscles":k==="bone"?"skeleton":"joint stress"}</label>`).join("")}</div>
    <div class="g-detail"><div><div class="figs fig" id="dFig">${fig("f",E.m,o)}${fig("b",E.m,o)}</div>
-    <div class="legend"><span><i class="lv" style="background:var(--p)"></i>primary</span><span><i class="lv" style="background:var(--s)"></i>secondary</span><span><i class="lv" style="background:var(--st)"></i>stabilizer</span><span>- - - deep</span></div></div>
+    <div class="legend"><span><i class="lv" style="background:var(--p)"></i>primary</span><span><i class="lv" style="background:var(--s)"></i>secondary</span><span><i class="lv" style="background:var(--st)"></i>stabilizer</span><span>- - - deep</span></div>
+    <div class="row" style="margin-top:8px"><button class="btn sm" data-act="zoom" data-ex="${esc(ex)}">Zoom with labels</button><button class="btn sm" data-act="zoom3d" data-ex="${esc(ex)}">View in 3D</button></div></div>
    <div><div class="scroll"><table><thead><tr><th>Muscle</th><th>Origin → insertion</th><th>Action</th></tr></thead><tbody id="dRows">${rows}</tbody></table></div>
     <div class="box" style="margin-top:10px;font-size:13px"><b>Joint stress</b><div class="row" style="margin-top:4px">${jt}</div>${E.cue?`<div style="margin-top:6px"><b>Cues.</b> ${esc(E.cue)}</div>`:""}</div>
     ${hist.length?`<div style="margin-top:10px"><b>Recent sessions</b><table>${hist.map(h=>`<tr><td>${esc(nice(h[0]))}</td><td>${h[2]} reps</td><td>${h[1]?h[1]+" "+esc(S.cfg.units):""}</td></tr>`).join("")}</table></div>`:""}
@@ -683,6 +667,9 @@ document.addEventListener("click", async ev=>{
     case "addfill": { const E = LIB[b.dataset.ex]; addExtra(E.id, "pm", E.sets, E.lo); render(); toast(`Added ${E.n} to the evening`); break; }
     case "addEx": openAdd({kind:"today", ses:b.dataset.ses, rel:b.dataset.rel, pre:b.dataset.pre}); if (b.dataset.rel) { S.modal.tab="similar"; rerenderAdd(); } break;
     case "detail": openDetail(b.dataset.ex); break;
+    case "zoom": openZoom(b.dataset.ex); break;
+    case "zoom3d": openZoom(b.dataset.ex, "3d"); break;
+    case "v3d": { S.cfg.view3d = S.cfg.view3d || {}; if (b.dataset.v==="1") S.cfg.view3d[b.dataset.ex] = true; else delete S.cfg.view3d[b.dataset.ex]; saveCfg(); render(); break; }
     case "close": closeModal(); break;
     case "atab": S.modal.tab = b.dataset.t; S.modal.pick = null; rerenderAdd(); break;
     case "pick": S.modal.pick = b.dataset.ex; rerenderAdd(); break;

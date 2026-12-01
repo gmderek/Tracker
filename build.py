@@ -12,7 +12,9 @@ SRC = ROOT / "web" / "src"
 def build() -> str:
     shell = (SRC / "shell.html").read_text(encoding="utf-8")
     css = (SRC / "style.css").read_text(encoding="utf-8")
-    js = (SRC / "library.js").read_text(encoding="utf-8") + "\n" + (SRC / "app.js").read_text(encoding="utf-8")
+    app = (SRC / "app.js").read_text(encoding="utf-8")
+    assert app.startswith("{"), "app.js is one block; anatomy.js goes inside it"
+    js = (SRC / "library.js").read_text(encoding="utf-8") + "\n{\n" + (SRC / "anatomy.js").read_text(encoding="utf-8") + "\n" + app[1:]
     return shell.replace("/*CSS*/", css).replace("/*JS*/", js)
 
 
