@@ -15,14 +15,26 @@ jobs:
   exe:
     needs: test
     runs-on: windows-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - run: pip install -r requirements.txt pyinstaller==6.11.1
       - run: python build.py
-      - run: pyinstaller --noconfirm --onefile --windowed --name WorkoutTracker --add-data "web;web" --paths server server/desktop.py
+      - run: echo v1.0.${{ github.run_number }} > version.txt
+        shell: bash
+      - run: pyinstaller --noconfirm --onefile --windowed --name WorkoutTracker --add-data "web;web" --add-data "version.txt;." --paths server server/desktop.py
       - uses: actions/upload-artifact@v4
         with:
           name: WorkoutTracker-windows
           path: dist/WorkoutTracker.exe
+      - name: Publish release for the in-app updater
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          gh release create "v1.0.${{ github.run_number }}" dist/WorkoutTracker.exe \
+            --repo "${{ github.repository }}" --title "v1.0.${{ github.run_number }}" \
+            --notes "$(git log -1 --pretty=%s)"

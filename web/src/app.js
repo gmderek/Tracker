@@ -223,7 +223,7 @@ async function restStore(){
   st.putLog = (d,o)=>j("api/logs/"+encodeURIComponent(d),{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(o)});
   st.putCfg = o=>j("api/config",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(o)});
   const load = async ()=>{ const s = await j("api/state"); S.cfg = mergeCfg(s.config); S.logs = s.logs||{}; st.ver = s.version; rebuildLib(); };
-  st.health = async ()=>{ try { S.health = await j("api/health"); } catch(e){} };
+  st.health = async ()=>{ try { S.health = await j("api/health"); S.upd = await j("api/update/status"); } catch(e){} };
   await load(); await st.health(); S.ready = true;
   setInterval(async ()=>{ try { const v = await j("api/version"); if (v.version!==st.ver && !Object.keys(pending).length && !cfgTimer){ await load(); onRemote(); } } catch(e){} }, 20000);
   return st;
@@ -553,6 +553,8 @@ function vSettings(){
    <div class="sub" style="margin-top:8px">The Flask desktop app on each PC loads <code>Documents\\WorkoutApp\\backup.json</code> on start, or you can import a downloaded backup there.</div>
    ${S.store && S.store.label==="This PC" && S.health ? `<div class="box" style="margin-top:10px"><b>Flask desktop app</b>
      <div class="sub">Data folder: ${esc(S.health.home)}<br>Last backup import: ${esc(S.health.imported_at||"never")} (${esc(S.health.import_status||"")})</div>
+     <div class="sr"><span>App version <b>${esc((S.upd&&S.upd.current)||"")}</b><div class="sub" id="updMsg">${S.updMsg||""}</div></span><button class="btn sm" data-act="updcheck">Check for updates</button></div>
+     ${S.upd && !S.upd.token ? `<div class="sr"><span>GitHub token for updates<div class="sub">One-time setup. Create a fine-grained token with read-only Contents access to the Workout repo, then paste it here. It's stored only on this PC.</div></span><span class="row" style="gap:4px"><input type="text" id="updTok" placeholder="github_pat_…" style="width:170px"><button class="btn sm" data-act="updtok">Save</button></span></div>` : ""}
      <div class="sr"><span>Make this PC the main copy<div class="sub">Stops loading backup.json from the Claude page. Use only if you stop using the Claude page.</div></span><input type="checkbox" class="sw" data-act="pcmode" ${S.health.mode==="primary"?"checked":""} aria-label="Make this PC the main copy"></div></div>` : ""}
    <div id="restoreMsg"></div></div>
   </div>`;
@@ -698,6 +700,15 @@ document.addEventListener("click", async ev=>{
     case "layer": S.layers[b.dataset.l] = b.checked; const m = $("#ov .modal"); if (m && S.modal) m.innerHTML = detailHtml(S.modal.ex); break;
     case "install": try { const r = await desktop.install.request(); toast(r==="installed"?"Installing. Open it from your apps when it's ready.":"Install "+r); } catch(e){ toast("Install isn't available here"); } break;
     case "backupnow": await writeBackup(); break;
+    case "updtok": { const v = ($("#updTok")||{}).value||""; await fetch("api/update/token",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({token:v})}); await S.store.health(); S.updMsg = "Token saved. Click Check for updates."; render(); break; }
+    case "updcheck": { S.updMsg = "Checking…"; render();
+      try { const r = await (await fetch("api/update/check")).json();
+        if (!r.ok) S.updMsg = r.error==="no_token" ? "Add a GitHub token first (below)." : esc(r.error);
+        else if (!r.available) S.updMsg = `You're on the newest version (${esc(r.latest)}).`;
+        else S.updMsg = `<b>${esc(r.latest)}</b> is available. <button class="btn sm pri" data-act="updapply">Update and restart</button>${r.notes?`<div class="small">${esc(r.notes.slice(0,300))}</div>`:""}`;
+      } catch(e){ S.updMsg = "Couldn't check: "+esc(e.message); } render(); break; }
+    case "updapply": { S.updMsg = "Downloading the update… the app will close and reopen by itself."; render();
+      try { const r = await (await fetch("api/update/apply",{method:"POST"})).json(); if (!r.ok) { S.updMsg = "Update failed: "+esc(r.error); render(); } } catch(e){ /* app is restarting */ } break; }
     case "download": {
       const name = `workout-backup-${todayStr()}.json`;
       if (S.store && S.store.label==="This PC"){ const a2 = document.createElement("a"); a2.href = "api/export"; a2.download = name; document.body.appendChild(a2); a2.click(); a2.remove(); break; }

@@ -67,3 +67,24 @@ def test_export_matches_import_format(client):
 def test_serves_front_end(client):
     r = client.get("/")
     assert r.status_code == 200 and b"Workout Tracker" in r.data
+
+
+def test_update_token_and_check(client, monkeypatch):
+    import updater
+    assert client.get("/api/update/status").json["token"] is False
+    assert client.get("/api/update/check").json["error"] == "no_token"
+    client.post("/api/update/token", json={"token": "abc"})
+    assert client.get("/api/update/status").json["token"] is True
+
+    class R:
+        def __init__(self, body): self.body = body
+        def read(self): return self.body
+        def __enter__(self): return self
+        def __exit__(self, *a): return False
+    rel = {"tag_name": "v1.0.9", "assets": [{"name": "WorkoutTracker.exe", "url": "u"}], "body": "notes"}
+    monkeypatch.setattr(updater, "_get", lambda *a, **k: R(json.dumps(rel).encode()))
+    monkeypatch.setattr(updater, "current_version", lambda: "v1.0.3")
+    info = client.get("/api/update/check").json
+    assert info["available"] is True and info["latest"] == "v1.0.9" and "asset" not in info
+    monkeypatch.setattr(updater, "current_version", lambda: "v1.0.9")
+    assert client.get("/api/update/check").json["available"] is False

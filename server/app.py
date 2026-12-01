@@ -21,6 +21,8 @@ from pathlib import Path
 
 from flask import Flask, Response, abort, jsonify, request, send_from_directory
 
+import updater
+
 ROOT = Path(__file__).resolve().parent.parent
 WEB = Path(os.environ.get("WORKOUT_WEB", ROOT / "web"))
 HOME = Path(os.environ.get("WORKOUT_HOME", Path.home() / "Documents" / "WorkoutApp"))
@@ -180,6 +182,28 @@ def create_app() -> Flask:
         with _lock, connect() as con:
             meta_set(con, "mode", mode)
         return jsonify(ok=True, mode=mode)
+
+    @app.get("/api/update/status")
+    def update_status():
+        return jsonify(current=updater.current_version(), token=bool(updater.load_token(HOME)))
+
+    @app.post("/api/update/token")
+    def update_token():
+        token = (request.get_json(silent=True) or {}).get("token", "")
+        if not isinstance(token, str) or len(token) > 300:
+            abort(400)
+        updater.save_token(HOME, token)
+        return jsonify(ok=True, token=bool(token.strip()))
+
+    @app.get("/api/update/check")
+    def update_check():
+        info = updater.check(HOME)
+        info.pop("asset", None)
+        return jsonify(info)
+
+    @app.post("/api/update/apply")
+    def update_apply():
+        return jsonify(updater.apply(HOME))
 
     return app
 

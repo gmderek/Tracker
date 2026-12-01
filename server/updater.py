@@ -1,0 +1,119 @@
+"""Self-update from GitHub releases ("Pull + refresh").
+
+Each push to main builds WorkoutTracker.exe and publishes it as a release tagged
+v1.0.<build number>. The repo is private, so checking needs a read-only GitHub
+token, stored only on this PC in Documents/WorkoutApp/update.json.
+
+* exe install: download the new exe next to the running one, then a small
+  batch file waits for this process to exit, swaps the files and restarts.
+* source install (start.cmd): `git pull`, rebuild web/index.html, restart.
+"""
+from __future__ import annotations
+
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import threading
+import time
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+REPO = "gmderek/Workout"
+API = f"https://api.github.com/repos/{REPO}/releases/latest"
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def current_version() -> str:
+    base = Path(getattr(sys, "_MEIPASS", ROOT))
+    for p in (base / "version.txt", ROOT / "version.txt"):
+        if p.exists():
+            return p.read_text(encoding="utf-8").strip()
+    return "dev"
+
+
+def _parse(v: str) -> tuple:
+    try:
+        return tuple(int(x) for x in v.lstrip("v").split("."))
+    except ValueError:
+        return (0,)
+
+
+def settings_path(home: Path) -> Path:
+    return home / "update.json"
+
+
+def load_token(home: Path) -> str | None:
+    try:
+        return json.loads(settings_path(home).read_text(encoding="utf-8")).get("token") or None
+    except (OSError, ValueError):
+        return None
+
+
+def save_token(home: Path, token: str) -> None:
+    home.mkdir(parents=True, exist_ok=True)
+    settings_path(home).write_text(json.dumps({"token": token.strip()}), encoding="utf-8")
+
+
+def _get(url: str, token: str, accept: str = "application/vnd.github+json"):
+    req = urllib.request.Request(url, headers={"Accept": accept, "Authorization": f"Bearer {token}",
+                                               "User-Agent": "workout-tracker-updater", "X-GitHub-Api-Version": "2022-11-28"})
+    return urllib.request.urlopen(req, timeout=30)
+
+
+def check(home: Path) -> dict:
+    cur = current_version()
+    token = load_token(home)
+    if not token:
+        return {"ok": False, "current": cur, "error": "no_token"}
+    try:
+        with _get(API, token) as r:
+            rel = json.loads(r.read())
+    except urllib.error.HTTPError as e:
+        return {"ok": False, "current": cur, "error": f"GitHub said {e.code}" + (" (check the token)" if e.code in (401, 403, 404) else "")}
+    except (urllib.error.URLError, TimeoutError) as e:
+        return {"ok": False, "current": cur, "error": f"can't reach GitHub: {e}"}
+    latest = rel.get("tag_name", "")
+    asset = next((a for a in rel.get("assets", []) if a.get("name") == "WorkoutTracker.exe"), None)
+    return {"ok": True, "current": cur, "latest": latest, "published": rel.get("published_at"),
+            "notes": (rel.get("body") or "")[:2000], "asset": asset and asset.get("url"),
+            "available": cur == "dev" or _parse(latest) > _parse(cur), "frozen": bool(getattr(sys, "frozen", False))}
+
+
+def _restart_later(cmd: list[str], delay: float = 1.0) -> None:
+    def go():
+        time.sleep(delay)
+        flags = getattr(subprocess, "DETACHED_PROCESS", 0) | getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0)
+        subprocess.Popen(cmd, creationflags=flags, close_fds=True)
+        os._exit(0)
+    threading.Thread(target=go, daemon=True).start()
+
+
+def apply(home: Path) -> dict:
+    info = check(home)
+    if not info.get("ok"):
+        return info
+    if getattr(sys, "frozen", False):
+        if not info.get("asset"):
+            return {"ok": False, "error": "latest release has no WorkoutTracker.exe"}
+        exe = Path(sys.executable)
+        new = exe.with_name(exe.stem + ".new.exe")
+        with _get(info["asset"], load_token(home), "application/octet-stream") as r, open(new, "wb") as f:
+            while chunk := r.read(1 << 20):
+                f.write(chunk)
+        bat = Path(tempfile.gettempdir()) / "workout_update.cmd"
+        bat.write_text(
+            "@echo off\r\n"
+            f":wait\r\ntasklist /FI \"PID eq {os.getpid()}\" | find \"{os.getpid()}\" >nul && (timeout /t 1 >nul & goto wait)\r\n"
+            f"move /Y \"{new}\" \"{exe}\" >nul\r\nstart \"\" \"{exe}\"\r\n", encoding="utf-8")
+        _restart_later(["cmd", "/c", str(bat)])
+        return {"ok": True, "updated_to": info["latest"], "restarting": True}
+    # running from source
+    pull = subprocess.run(["git", "-C", str(ROOT), "pull", "--ff-only"], capture_output=True, text=True)
+    if pull.returncode != 0:
+        return {"ok": False, "error": "git pull failed: " + (pull.stderr or pull.stdout)[-400:]}
+    subprocess.run([sys.executable, str(ROOT / "build.py")], capture_output=True)
+    _restart_later([sys.executable, str(ROOT / "server" / "desktop.py")])
+    return {"ok": True, "updated_to": "latest source", "restarting": True, "log": pull.stdout[-400:]}
