@@ -17,5 +17,5 @@ jobs:
       - name: commit results
         run: |
           git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
-          git add tools/bp3d web/anatomy 2>/dev/null || true
+          for d in tools/bp3d web/anatomy; do [ -e "$d" ] && git add "$d"; done; true
           git diff --cached --quiet || (git commit -m "anatomy: update generated files [skip ci]" && git push)
