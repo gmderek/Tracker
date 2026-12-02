@@ -82,6 +82,41 @@ def check(home: Path) -> dict:
             "available": cur == "dev" or _parse(latest) > _parse(cur), "frozen": bool(getattr(sys, "frozen", False))}
 
 
+EXE_NAME = "WorkoutTracker.exe"
+
+
+def _swap_script(pid: int, ppid: int, exe: Path, new: Path, target: Path) -> str:
+    """Batch file run after the app exits: replace WorkoutTracker.exe with the download, start it,
+    and remove an old differently-named copy (e.g. WorkoutTracker.new.exe).
+
+    The one-file exe runs as two processes (launcher + app), so it waits for both, then keeps
+    retrying the move for up to a minute in case Windows or antivirus still holds the file.
+    `ping` is the pause because `timeout` fails in a window-less process."""
+    q = lambda p: f'"{p}"'
+    lines = [
+        "@echo off",
+        "set n=0",
+        ":wait",
+        f'tasklist /FI "PID eq {pid}" 2>nul | find " {pid} " >nul && (ping -n 2 127.0.0.1 >nul & goto wait)',
+        f'tasklist /FI "PID eq {ppid}" /FI "IMAGENAME eq {exe.name}" 2>nul | find " {ppid} " >nul && (ping -n 2 127.0.0.1 >nul & goto wait)',
+        ":move",
+        f"move /Y {q(new)} {q(target)} >nul 2>&1",
+        "if not errorlevel 1 goto started",
+        "set /a n+=1",
+        "if %n% geq 60 goto failed",
+        "ping -n 2 127.0.0.1 >nul",
+        "goto move",
+        ":started",
+        f'start "" {q(target)}',
+    ]
+    # tidy up copies left by older versions of the updater (WorkoutTracker.new.exe, .new.new.exe ...)
+    lines += ["ping -n 3 127.0.0.1 >nul", f"del /F /Q {q(target.with_name('WorkoutTracker.new*.exe'))} >nul 2>&1"]
+    if exe.resolve() != target.resolve() and not exe.name.startswith("WorkoutTracker.new"):
+        lines += [f"del /F /Q {q(exe)} >nul 2>&1"]
+    lines += ["exit /b", ":failed", f'start "" {q(exe)}', "exit /b"]
+    return "\r\n".join(lines) + "\r\n"
+
+
 def _restart_later(cmd: list[str], delay: float = 1.0) -> None:
     def go():
         time.sleep(delay)
@@ -99,15 +134,15 @@ def apply(home: Path) -> dict:
         if not info.get("asset"):
             return {"ok": False, "error": "latest release has no WorkoutTracker.exe"}
         exe = Path(sys.executable)
-        new = exe.with_name(exe.stem + ".new.exe")
+        # Always install as WorkoutTracker.exe in this folder, whatever the running copy is called,
+        # so updates overwrite one file instead of piling up as .new.exe copies.
+        target = exe.with_name(EXE_NAME)
+        new = exe.with_name("WorkoutTracker.download.tmp")
         with _get(info["asset"], load_token(home), "application/octet-stream") as r, open(new, "wb") as f:
             while chunk := r.read(1 << 20):
                 f.write(chunk)
         bat = Path(tempfile.gettempdir()) / "workout_update.cmd"
-        bat.write_text(
-            "@echo off\r\n"
-            f":wait\r\ntasklist /FI \"PID eq {os.getpid()}\" | find \"{os.getpid()}\" >nul && (timeout /t 1 >nul & goto wait)\r\n"
-            f"move /Y \"{new}\" \"{exe}\" >nul\r\nstart \"\" \"{exe}\"\r\n", encoding="utf-8")
+        bat.write_text(_swap_script(os.getpid(), os.getppid(), exe, new, target), encoding="utf-8")
         _restart_later(["cmd", "/c", str(bat)])
         return {"ok": True, "updated_to": info["latest"], "restarting": True}
     # running from source

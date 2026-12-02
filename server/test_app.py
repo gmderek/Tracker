@@ -88,3 +88,16 @@ def test_update_token_and_check(client, monkeypatch):
     assert info["available"] is True and info["latest"] == "v1.0.9" and "asset" not in info
     monkeypatch.setattr(updater, "current_version", lambda: "v1.0.9")
     assert client.get("/api/update/check").json["available"] is False
+
+
+def test_update_swap_script_installs_under_fixed_name(tmp_path):
+    import updater
+    exe = tmp_path / "WorkoutTracker.new.new.exe"
+    new = tmp_path / "WorkoutTracker.download.tmp"
+    target = tmp_path / "WorkoutTracker.exe"
+    s = updater._swap_script(111, 222, exe, new, target)
+    assert f'move /Y "{new}" "{target}"' in s
+    assert f'start "" "{target}"' in s
+    assert "WorkoutTracker.new*.exe" in s
+    assert "timeout" not in s  # fails in a window-less process
+    assert 'IMAGENAME eq WorkoutTracker.new.new.exe' in s
