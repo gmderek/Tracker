@@ -43,6 +43,8 @@ function weekInfo(date){
   return {week: Math.floor((d%28)/7)+1, cycle: Math.floor(d/28)+1};
 }
 const WEEK_LABEL = w => ["","Base, about RPE 7","Add reps","Add weight","Deload: fewer sets"][w];
+const DOW_LONG = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+function schedDay(date){ return +S.cfg.dayMap[parse(date).getDay()]; }
 function planDayFor(date){ const l = S.logs[date]; if (l && l.planDay != null) return +l.planDay; return +S.cfg.dayMap[parse(date).getDay()]; }
 function resolveEx(ex, noSwap){
   const E = LIB[ex]; if (!E || noSwap) return {ex, orig:null};
@@ -289,7 +291,7 @@ function vToday(){
   const dayOpts = `<option value="0"${pd===0?" selected":""}>Rest day</option>`+plan().map((d,i)=>`<option value="${i+1}"${pd===i+1?" selected":""}>Day ${i+1} · ${esc(d.title)}</option>`).join("");
   let html = `<div class="datebar"><button class="btn sm" data-act="date" data-n="-1" aria-label="Previous day">◀</button><h1>${date===todayStr()?"Today":esc(nice(date))}</h1><button class="btn sm" data-act="date" data-n="1" aria-label="Next day">▶</button>
    <input type="date" value="${date}" data-act="pickdate" aria-label="Pick date"> <span class="pill acc">Week ${week} of 4 · ${WEEK_LABEL(week)}</span>${cycle>1?`<span class="pill">Cycle ${cycle}</span>`:""}
-   <select data-act="planday" aria-label="Plan day">${dayOpts}</select>
+   <select data-act="planday" aria-label="Plan day">${dayOpts}</select>${log.planDay!=null && +log.planDay !== schedDay(date) ? `<button class="btn ghost sm" data-act="planreset" title="This date was switched by hand">Back to ${DOW_LONG[parse(date).getDay()]}'s plan (${schedDay(date)?"Day "+schedDay(date):"rest"})</button>`:""}
    <label class="sub row" style="gap:4px">Body wt <input type="number" step="0.1" inputmode="decimal" style="width:90px" value="${esc(log.bw??"")}" data-act="bw"> ${esc(S.cfg.units)}</label></div>
   <div class="g-today"><div class="side">
    <div class="card ring" id="ring">${ringSvg(t)}${ringInfo(t)}</div>
@@ -658,6 +660,7 @@ document.addEventListener("click", async ev=>{
   if (b.type==="checkbox" && a!=="layer") return;
   switch(a){
     case "view": S.view = b.dataset.v; closeModal(); render(); window.scrollTo(0,0); break;
+    case "planreset": { const l = logFor(S.date); l.planDay = null; saveLog(S.date); render(); break; }
     case "theme": try { localStorage.setItem("wt-theme", b.dataset.t); } catch(e){} render(); break;
     case "date": S.date = addDays(S.date, +b.dataset.n); render(); break;
     case "openday": S.date = b.dataset.d; S.view = "today"; render(); window.scrollTo(0,0); break;
@@ -735,7 +738,7 @@ document.addEventListener("input", ev=>{
 document.addEventListener("change", ev=>{
   const b = ev.target.closest("[data-act]"); if (!b) return; const a = b.dataset.act;
   if (a==="pickdate" && b.value){ S.date = b.value; render(); }
-  else if (a==="planday"){ const l = logFor(S.date); l.planDay = +b.value; saveLog(S.date); render(); }
+  else if (a==="planday"){ const l = logFor(S.date); l.planDay = +b.value === schedDay(S.date) ? null : +b.value; saveLog(S.date); render(); }
   else if (a==="pain"){ const e = entryFor(b.dataset.k); e.pain = +b.value; saveLog(S.date); }
   else if (a==="exmenu"){ const k = b.dataset.k, v = b.value; b.value = ""; exMenu(k, v); }
   else if (a==="chartex"){ S.chartEx = b.value; render(); }
