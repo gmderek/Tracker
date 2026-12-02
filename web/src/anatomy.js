@@ -332,10 +332,10 @@ async function make3D(el, opt){
   const body = model.clone(true); a3Paint(THREE, body, opt.hit); scene.add(body);
   const tgt = new THREE.Vector3(0,.88,0), HOME = new THREE.Vector3(0,.95,3.6);
   cam.position.copy(HOME); cam.lookAt(tgt);
-  let ctl = null, alive = true, anim = null;
+  let ctl = null, alive = true, anim = null, dirty = true;
   if (!opt.snapshot){ el.innerHTML = ""; el.appendChild(R.domElement); }
   if (opt.controls){ ctl = new OrbitControls(cam, R.domElement); ctl.target.copy(tgt); ctl.enableDamping = true; ctl.minDistance = .25; ctl.maxDistance = 6; ctl.update(); }
-  const size = () => { const w = el.clientWidth||300, h = el.clientHeight||400; R.setSize(w,h,false); cam.aspect = w/h; cam.updateProjectionMatrix(); };
+  const size = () => { const w = el.clientWidth||300, h = el.clientHeight||400; R.setSize(w,h,false); cam.aspect = w/h; cam.updateProjectionMatrix(); dirty = true; };
   let ro = null;
   if (!opt.snapshot){ ro = new ResizeObserver(size); ro.observe(el); size(); }
   if (opt.onPick){
@@ -352,11 +352,12 @@ async function make3D(el, opt){
   const loop = () => { if (!alive) return;
     if (anim){ const k = Math.min(1,(performance.now()-anim.t0)/450), e = 1-Math.pow(1-k,3);
       cam.position.lerpVectors(anim.p0, anim.p1, e); ctl.target.lerpVectors(anim.q0, anim.q1, e); if (k>=1) anim = null; }
-    if (ctl) ctl.update(); R.render(scene, cam); requestAnimationFrame(loop); };
+    const moved = ctl ? ctl.update() : false;   /* draw only when something changed: no idle GPU/CPU */
+    if (moved || anim || dirty){ R.render(scene, cam); dirty = false; } requestAnimationFrame(loop); };
   if (!opt.snapshot) loop();
   const fly = (p, q) => { anim = {t0:performance.now(), p0:cam.position.clone(), p1:p, q0:ctl.target.clone(), q1:q}; };
   return {
-    repaint(hit){ opt.hit = hit; a3Paint(THREE, body, hit); },
+    repaint(hit){ opt.hit = hit; a3Paint(THREE, body, hit); dirty = true; },
     dispose(){ alive = false; if (ro) ro.disconnect(); R.dispose(); if (!opt.snapshot) el.innerHTML = ""; },
     snap(w, h){ R.setSize(w, h, false); cam.aspect = w/h; cam.updateProjectionMatrix(); const out = [];
       for (const z of [1,-1]){ cam.position.set(0,.88,3.9*z); cam.lookAt(0,.86,0); R.render(scene, cam); out.push(R.domElement.toDataURL("image/png")); }

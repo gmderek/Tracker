@@ -290,22 +290,24 @@ function stickSvgInner(ex, t){
 }
 function stickFig(ex){
   if (!STICK[ex]) return `<span class="stick none" aria-hidden="true"></span>`;
-  return `<svg class="stick" viewBox="0 0 120 130" data-stick="${esc(ex)}" role="img" aria-label="Form clip: ${esc((LIB[ex]||{}).n||ex)}. Tap to pause.">${stickSvgInner(ex, 0)}</svg>`;
+  return `<svg class="stick" viewBox="0 0 120 130" data-stick="${esc(ex)}" role="img" aria-label="Form clip: ${esc((LIB[ex]||{}).n||ex)}. Tap to play.">${stickSvgInner(ex, STICK_STILL)}</svg>`;
 }
 const exDesc = ex => EX_DESC[ex] || ((LIB[ex]||{}).custom ? (LIB[ex].cue||"") : "");
-/* one animation loop for every clip on the page; 3.2 s per cycle; tap a clip to pause it */
-const STICK_PAUSED = new Set();
-(function stickLoop(){
-  const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const tick = now => {
-    const t = (now/3200) % 1;
-    document.querySelectorAll("svg.stick[data-stick]").forEach(el => { const ex = el.dataset.stick;
-      if (STICK_PAUSED.has(ex) && el.dataset.drawn==="") return; // freeze on the current frame
-      if (STICK_PAUSED.has(ex) || reduce){ if (el.dataset.drawn!=="1"){ el.innerHTML = stickSvgInner(ex, .3); el.dataset.drawn = "1"; } return; }
-      el.dataset.drawn = ""; el.innerHTML = stickSvgInner(ex, t); });
-    requestAnimationFrame(tick);
-  };
-  requestAnimationFrame(tick);
-})();
+/* Clips sit still (no CPU) until tapped; a tap plays that clip for 10 s, a second tap stops it.
+   The frame loop only runs while some clip is playing, at ~30 fps. */
+const STICK_STILL = .5, STICK_PLAY_MS = 10000, STICK_PLAYING = new Map();
+let stickRaf = 0, stickLast = 0;
+function stickDraw(ex, t){ document.querySelectorAll(`svg.stick[data-stick="${ex}"]`).forEach(el => { el.innerHTML = stickSvgInner(ex, t); el.classList.toggle("playing", t !== STICK_STILL); }); }
+function stickTick(now){
+  stickRaf = 0;
+  if (now - stickLast >= 33){ stickLast = now;
+    for (const [ex, end] of STICK_PLAYING){
+      if (now >= end){ STICK_PLAYING.delete(ex); stickDraw(ex, STICK_STILL); }
+      else stickDraw(ex, (STICK_STILL + (now - end + STICK_PLAY_MS) / 3200) % 1 || .0001);
+    } }
+  if (STICK_PLAYING.size) stickRaf = requestAnimationFrame(stickTick);
+}
 document.addEventListener("click", e => { const s = e.target.closest && e.target.closest("svg.stick[data-stick]"); if (!s) return;
-  const ex = s.dataset.stick; if (STICK_PAUSED.has(ex)) STICK_PAUSED.delete(ex); else STICK_PAUSED.add(ex); });
+  const ex = s.dataset.stick;
+  if (STICK_PLAYING.has(ex)){ STICK_PLAYING.delete(ex); stickDraw(ex, STICK_STILL); }
+  else { STICK_PLAYING.set(ex, performance.now() + STICK_PLAY_MS); if (!stickRaf) stickRaf = requestAnimationFrame(stickTick); } });

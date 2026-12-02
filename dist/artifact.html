@@ -790,10 +790,10 @@ async function make3D(el, opt){
   const body = model.clone(true); a3Paint(THREE, body, opt.hit); scene.add(body);
   const tgt = new THREE.Vector3(0,.88,0), HOME = new THREE.Vector3(0,.95,3.6);
   cam.position.copy(HOME); cam.lookAt(tgt);
-  let ctl = null, alive = true, anim = null;
+  let ctl = null, alive = true, anim = null, dirty = true;
   if (!opt.snapshot){ el.innerHTML = ""; el.appendChild(R.domElement); }
   if (opt.controls){ ctl = new OrbitControls(cam, R.domElement); ctl.target.copy(tgt); ctl.enableDamping = true; ctl.minDistance = .25; ctl.maxDistance = 6; ctl.update(); }
-  const size = () => { const w = el.clientWidth||300, h = el.clientHeight||400; R.setSize(w,h,false); cam.aspect = w/h; cam.updateProjectionMatrix(); };
+  const size = () => { const w = el.clientWidth||300, h = el.clientHeight||400; R.setSize(w,h,false); cam.aspect = w/h; cam.updateProjectionMatrix(); dirty = true; };
   let ro = null;
   if (!opt.snapshot){ ro = new ResizeObserver(size); ro.observe(el); size(); }
   if (opt.onPick){
@@ -810,11 +810,12 @@ async function make3D(el, opt){
   const loop = () => { if (!alive) return;
     if (anim){ const k = Math.min(1,(performance.now()-anim.t0)/450), e = 1-Math.pow(1-k,3);
       cam.position.lerpVectors(anim.p0, anim.p1, e); ctl.target.lerpVectors(anim.q0, anim.q1, e); if (k>=1) anim = null; }
-    if (ctl) ctl.update(); R.render(scene, cam); requestAnimationFrame(loop); };
+    const moved = ctl ? ctl.update() : false;   /* draw only when something changed: no idle GPU/CPU */
+    if (moved || anim || dirty){ R.render(scene, cam); dirty = false; } requestAnimationFrame(loop); };
   if (!opt.snapshot) loop();
   const fly = (p, q) => { anim = {t0:performance.now(), p0:cam.position.clone(), p1:p, q0:ctl.target.clone(), q1:q}; };
   return {
-    repaint(hit){ opt.hit = hit; a3Paint(THREE, body, hit); },
+    repaint(hit){ opt.hit = hit; a3Paint(THREE, body, hit); dirty = true; },
     dispose(){ alive = false; if (ro) ro.disconnect(); R.dispose(); if (!opt.snapshot) el.innerHTML = ""; },
     snap(w, h){ R.setSize(w, h, false); cam.aspect = w/h; cam.updateProjectionMatrix(); const out = [];
       for (const z of [1,-1]){ cam.position.set(0,.88,3.9*z); cam.lookAt(0,.86,0); R.render(scene, cam); out.push(R.domElement.toDataURL("image/png")); }
@@ -1152,25 +1153,27 @@ function stickSvgInner(ex, t){
 }
 function stickFig(ex){
   if (!STICK[ex]) return `<span class="stick none" aria-hidden="true"></span>`;
-  return `<svg class="stick" viewBox="0 0 120 130" data-stick="${esc(ex)}" role="img" aria-label="Form clip: ${esc((LIB[ex]||{}).n||ex)}. Tap to pause.">${stickSvgInner(ex, 0)}</svg>`;
+  return `<svg class="stick" viewBox="0 0 120 130" data-stick="${esc(ex)}" role="img" aria-label="Form clip: ${esc((LIB[ex]||{}).n||ex)}. Tap to play.">${stickSvgInner(ex, STICK_STILL)}</svg>`;
 }
 const exDesc = ex => EX_DESC[ex] || ((LIB[ex]||{}).custom ? (LIB[ex].cue||"") : "");
-/* one animation loop for every clip on the page; 3.2 s per cycle; tap a clip to pause it */
-const STICK_PAUSED = new Set();
-(function stickLoop(){
-  const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const tick = now => {
-    const t = (now/3200) % 1;
-    document.querySelectorAll("svg.stick[data-stick]").forEach(el => { const ex = el.dataset.stick;
-      if (STICK_PAUSED.has(ex) && el.dataset.drawn==="") return; // freeze on the current frame
-      if (STICK_PAUSED.has(ex) || reduce){ if (el.dataset.drawn!=="1"){ el.innerHTML = stickSvgInner(ex, .3); el.dataset.drawn = "1"; } return; }
-      el.dataset.drawn = ""; el.innerHTML = stickSvgInner(ex, t); });
-    requestAnimationFrame(tick);
-  };
-  requestAnimationFrame(tick);
-})();
+/* Clips sit still (no CPU) until tapped; a tap plays that clip for 10 s, a second tap stops it.
+   The frame loop only runs while some clip is playing, at ~30 fps. */
+const STICK_STILL = .5, STICK_PLAY_MS = 10000, STICK_PLAYING = new Map();
+let stickRaf = 0, stickLast = 0;
+function stickDraw(ex, t){ document.querySelectorAll(`svg.stick[data-stick="${ex}"]`).forEach(el => { el.innerHTML = stickSvgInner(ex, t); el.classList.toggle("playing", t !== STICK_STILL); }); }
+function stickTick(now){
+  stickRaf = 0;
+  if (now - stickLast >= 33){ stickLast = now;
+    for (const [ex, end] of STICK_PLAYING){
+      if (now >= end){ STICK_PLAYING.delete(ex); stickDraw(ex, STICK_STILL); }
+      else stickDraw(ex, (STICK_STILL + (now - end + STICK_PLAY_MS) / 3200) % 1 || .0001);
+    } }
+  if (STICK_PLAYING.size) stickRaf = requestAnimationFrame(stickTick);
+}
 document.addEventListener("click", e => { const s = e.target.closest && e.target.closest("svg.stick[data-stick]"); if (!s) return;
-  const ex = s.dataset.stick; if (STICK_PAUSED.has(ex)) STICK_PAUSED.delete(ex); else STICK_PAUSED.add(ex); });
+  const ex = s.dataset.stick;
+  if (STICK_PLAYING.has(ex)){ STICK_PLAYING.delete(ex); stickDraw(ex, STICK_STILL); }
+  else { STICK_PLAYING.set(ex, performance.now() + STICK_PLAY_MS); if (!stickRaf) stickRaf = requestAnimationFrame(stickTick); } });
 
 
 /* ======================= helpers ======================= */
@@ -1511,7 +1514,7 @@ function exCard(x){
   return `<div class="ex${isDone(e)?" done":""}${skip?" skip":""}" id="ex-${x.key}"><div class="ex-h"><div class="minibox">${miniFig(x.it.ex,{allow3d:1})}<span class="seg v3"><button class="${use3D(x.it.ex)?"":"on"}" data-act="v3d" data-ex="${esc(x.it.ex)}" data-v="0" aria-label="2D atlas">2D</button><button class="${use3D(x.it.ex)?"on":""}" data-act="v3d" data-ex="${esc(x.it.ex)}" data-v="1" aria-label="3D model">3D</button></span></div>
    <div><button class="ex-name" data-act="detail" data-ex="${esc(x.it.ex)}">${esc(E.n)}</button>${x.extra?` <span class="tag">added today</span>`:""}
     <div class="presc">${esc(x.p.txt)}${E.side?" each side":""} · ${esc(EQ[E.eq]||E.eq)}${floor}${x.scaledFrom?` · <span class="tag" title="Auto-scaled to hit your session target">scaled from ${esc(x.scaledFrom)}</span>`:""}</div>${exDesc(x.it.ex)?`<p class="desc">${esc(exDesc(x.it.ex))}</p>`:""}${swap}${sw}<div>${chips(E.m,5)}</div></div>
-   <div class="rcol">${STICK[x.it.ex]?`<div class="stickbox">${stickFig(x.it.ex)}<span class="stick-cap">tap to pause</span></div>`:""}<div class="mcol"><select data-act="exmenu" data-k="${x.key}" aria-label="Exercise options" style="width:44px;min-height:32px;padding:0"><option value="">⋯</option>
+   <div class="rcol">${STICK[x.it.ex]?`<div class="stickbox">${stickFig(x.it.ex)}<span class="stick-cap">tap to play</span></div>`:""}<div class="mcol"><select data-act="exmenu" data-k="${x.key}" aria-label="Exercise options" style="width:44px;min-height:32px;padding:0"><option value="">⋯</option>
      <option value="detail">Anatomy and details</option><option value="related">Add related exercise</option><option value="move">Move to ${x.ses==="am"?"evening":"morning"}</option>
      <option value="${skip?"unskip":"skip"}">${skip?"Un-skip today":"Skip today"}</option>${x.extra?`<option value="delx">Remove from today</option>`:x.daily?"":`<option value="rmplan">Remove from plan</option>`}</select></div></div></div>
    ${skip?`<div class="sub" style="margin-top:6px">Skipped today.</div>`:body}</div>`;
