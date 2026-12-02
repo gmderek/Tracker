@@ -32,6 +32,69 @@ def free_port(preferred: int = 8765) -> int:
             return s.getsockname()[1]
 
 
+# Title bar colours per app theme (caption, text) as #rrggbb; None = Windows default.
+TITLE_COLORS = {
+    "light": None,
+    "medium": ("#16202c", "#e8eef4"),
+    "dark": ("#0a1119", "#e8eef4"),
+}
+
+
+def _colorref(hex_rgb: str) -> int:
+    r, g, b = int(hex_rgb[1:3], 16), int(hex_rgb[3:5], 16), int(hex_rgb[5:7], 16)
+    return r | (g << 8) | (b << 16)  # COLORREF is 0x00BBGGRR
+
+
+def paint_title_bar(hwnd: int, theme: str) -> bool:
+    """Colour the native Windows title bar. Windows 11 gets the exact colour;
+    Windows 10 gets its dark title bar for the dark themes. No-op elsewhere."""
+    if sys.platform != "win32" or not hwnd:
+        return False
+    import ctypes
+    from ctypes import wintypes
+
+    dwm = ctypes.windll.dwmapi
+    dwm.DwmSetWindowAttribute.argtypes = [wintypes.HWND, wintypes.DWORD, ctypes.c_void_p, wintypes.DWORD]
+
+    def setattr_(attr: int, value: int) -> None:
+        v = ctypes.c_uint32(value & 0xFFFFFFFF)
+        dwm.DwmSetWindowAttribute(hwnd, attr, ctypes.byref(v), ctypes.sizeof(v))
+
+    colors = TITLE_COLORS.get(theme)
+    dark = 1 if colors else 0
+    setattr_(20, dark)  # DWMWA_USE_IMMERSIVE_DARK_MODE (Win10 20H1+ / Win11)
+    setattr_(19, dark)  # same attribute on older Windows 10 builds
+    setattr_(35, _colorref(colors[0]) if colors else 0xFFFFFFFF)  # DWMWA_CAPTION_COLOR (Win11)
+    setattr_(36, _colorref(colors[1]) if colors else 0xFFFFFFFF)  # DWMWA_TEXT_COLOR (Win11)
+    # Nudge Windows 10 into redrawing the non-client area.
+    ctypes.windll.user32.SetWindowPos(hwnd, 0, 0, 0, 0, 0, 0x0001 | 0x0002 | 0x0004 | 0x0020)  # NOSIZE|NOMOVE|NOZORDER|FRAMECHANGED
+    return True
+
+
+class DesktopApi:
+    """Exposed to the page as window.pywebview.api."""
+
+    def __init__(self) -> None:
+        self._window = None
+
+    def _hwnd(self) -> int:
+        try:
+            return int(self._window.native.Handle.ToInt64())  # WinForms form
+        except Exception:
+            pass
+        try:
+            import ctypes
+            return int(ctypes.windll.user32.FindWindowW(None, "Workout Tracker") or 0)
+        except Exception:
+            return 0
+
+    def set_theme(self, theme: str) -> bool:
+        try:
+            return paint_title_bar(self._hwnd(), str(theme))
+        except Exception:
+            return False
+
+
 def main() -> None:
     port = free_port(int(os.environ.get("WORKOUT_PORT", "8765")))
     host = os.environ.get("WORKOUT_HOST", "127.0.0.1")
@@ -49,7 +112,8 @@ def main() -> None:
                 time.sleep(3600)
         except KeyboardInterrupt:
             return
-    webview.create_window("Workout Tracker", url, width=1280, height=900, min_size=(380, 600))
+    api = DesktopApi()
+    api._window = webview.create_window("Workout Tracker", url, width=1280, height=900, min_size=(380, 600), js_api=api)
     webview.start()
 
 

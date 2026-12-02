@@ -334,10 +334,10 @@ function exCard(x){
   const sw = sug ? (sug.w!=null ? `<div class="why">Suggested <b>${sug.w} ${esc(S.cfg.units)}</b> · ${esc(sug.why)}</div>` : needStart ? `<div class="warn">First time: enter a starting weight. Pick something you could lift for ${x.p.target+3} reps.</div>` : "") : "";
   return `<div class="ex${isDone(e)?" done":""}${skip?" skip":""}" id="ex-${x.key}"><div class="ex-h"><div class="minibox">${miniFig(x.it.ex,{allow3d:1})}<span class="seg v3"><button class="${use3D(x.it.ex)?"":"on"}" data-act="v3d" data-ex="${esc(x.it.ex)}" data-v="0" aria-label="2D atlas">2D</button><button class="${use3D(x.it.ex)?"on":""}" data-act="v3d" data-ex="${esc(x.it.ex)}" data-v="1" aria-label="3D model">3D</button></span></div>
    <div><button class="ex-name" data-act="detail" data-ex="${esc(x.it.ex)}">${esc(E.n)}</button>${x.extra?` <span class="tag">added today</span>`:""}
-    <div class="presc">${esc(x.p.txt)}${E.side?" each side":""} · ${esc(EQ[E.eq]||E.eq)}${floor}${x.scaledFrom?` · <span class="tag" title="Auto-scaled to hit your session target">scaled from ${esc(x.scaledFrom)}</span>`:""}</div>${swap}${sw}<div>${chips(E.m,5)}</div></div>
-   <div style="display:grid;gap:4px;justify-items:end"><select data-act="exmenu" data-k="${x.key}" aria-label="Exercise options" style="width:44px;min-height:32px;padding:0"><option value="">⋯</option>
+    <div class="presc">${esc(x.p.txt)}${E.side?" each side":""} · ${esc(EQ[E.eq]||E.eq)}${floor}${x.scaledFrom?` · <span class="tag" title="Auto-scaled to hit your session target">scaled from ${esc(x.scaledFrom)}</span>`:""}</div>${exDesc(x.it.ex)?`<p class="desc">${esc(exDesc(x.it.ex))}</p>`:""}${swap}${sw}<div>${chips(E.m,5)}</div></div>
+   <div class="rcol">${STICK[x.it.ex]?`<div class="stickbox">${stickFig(x.it.ex)}<span class="stick-cap">tap to pause</span></div>`:""}<div class="mcol"><select data-act="exmenu" data-k="${x.key}" aria-label="Exercise options" style="width:44px;min-height:32px;padding:0"><option value="">⋯</option>
      <option value="detail">Anatomy and details</option><option value="related">Add related exercise</option><option value="move">Move to ${x.ses==="am"?"evening":"morning"}</option>
-     <option value="${skip?"unskip":"skip"}">${skip?"Un-skip today":"Skip today"}</option>${x.extra?`<option value="delx">Remove from today</option>`:x.daily?"":`<option value="rmplan">Remove from plan</option>`}</select></div></div>
+     <option value="${skip?"unskip":"skip"}">${skip?"Un-skip today":"Skip today"}</option>${x.extra?`<option value="delx">Remove from today</option>`:x.daily?"":`<option value="rmplan">Remove from plan</option>`}</select></div></div></div>
    ${skip?`<div class="sub" style="margin-top:6px">Skipped today.</div>`:body}</div>`;
 }
 function topUpHtml(date, t, items){
@@ -617,7 +617,7 @@ function openDetail(ex){ S.modal = {type:"detail", ex}; openModal(detailHtml(ex)
 /* ======================= render ======================= */
 function render(){
   S.deferRender = false;
-  document.documentElement.dataset.theme = theme();
+  document.documentElement.dataset.theme = theme(); syncTitleBar();
   $("#nav").innerHTML = navHtml(); $("#bottom").innerHTML = bottomHtml();
   if (!S.ready){ $("#main").innerHTML = `<div class="loading">Loading your workouts…</div>`; return; }
   const v = {today:vToday, plan:vPlan, muscles:vMuscles, progress:vProgress, calendar:vCalendar, settings:vSettings}[S.view] || vToday;
@@ -629,6 +629,14 @@ function updateLive(){
   const t = dayTotals(S.date); const r = $("#ring"); if (r) r.innerHTML = ringSvg(t)+ringInfo(t);
   for (const ses of ["am","pm"]){ const el = $("#st-"+ses); if (el) el.textContent = `${t[ses]} of ${t[ses==="am"?"planAm":"planPm"]} reps`; }
 }
+/* desktop app: colour the Windows title bar to match the theme */
+var titleBarSent = "";
+function syncTitleBar(){
+  const t = theme(), api = window.pywebview && window.pywebview.api;
+  if (!api || !api.set_theme || titleBarSent === t) return;
+  titleBarSent = t; try { api.set_theme(t); } catch(e){}
+}
+window.addEventListener("pywebviewready", () => { titleBarSent = ""; syncTitleBar(); });
 function theme(){ try { return localStorage.getItem("wt-theme") || "light"; } catch(e){ return "light"; } }
 function toast(msg, undo){ const old = $(".toast"); if (old) old.remove(); const t = document.createElement("div"); t.className="toast"; t.innerHTML = `<span>${esc(msg)}</span>${undo?`<button>Undo</button>`:""}`; document.body.appendChild(t); if (undo) t.querySelector("button").onclick = ()=>{ undo(); t.remove(); }; setTimeout(()=>t.remove(), 6000); }
 
