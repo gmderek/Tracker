@@ -85,35 +85,51 @@ def check(home: Path) -> dict:
 EXE_NAME = "WorkoutTracker.exe"
 
 
-def _swap_script(pid: int, ppid: int, exe: Path, new: Path, target: Path) -> str:
-    """Batch file run after the app exits: replace WorkoutTracker.exe with the download, start it,
-    and remove an old differently-named copy (e.g. WorkoutTracker.new.exe).
+def _swap_script(pid: int, ppid: int, exe: Path, new: Path, target: Path, log: Path | None = None) -> str:
+    """Batch file run after the app exits: replace WorkoutTracker.exe with the download in place
+    (so taskbar and desktop shortcuts keep working), start it once, and tidy up.
 
-    The one-file exe runs as two processes (launcher + app), so it waits for both, then keeps
-    retrying the move for up to a minute in case Windows or antivirus still holds the file.
+    * The one-file exe runs as two processes (launcher + app), so it waits for both.
+    * Any other copy of the app still running holds the exe open, so after 10 s it closes them.
+    * It keeps retrying the swap for up to a minute (antivirus can hold a fresh download briefly).
+    * If the swap still fails it deletes the download and reopens the old version, so nothing is left behind.
+    * Each step is written to update.log next to the database for troubleshooting.
     `ping` is the pause because `timeout` fails in a window-less process."""
     q = lambda p: f'"{p}"'
+    L = f" >> {q(log)} 2>&1" if log else " >nul 2>&1"
+    say = (lambda m: f"echo %date% %time% {m}{L}")
     lines = [
         "@echo off",
         "set n=0",
+        "set w=0",
+        say(f"update: waiting for the app (pid {pid}) to close"),
         ":wait",
+        "set /a w+=1",
+        f"if %w% geq 15 taskkill /F /PID {pid} /PID {ppid} /T{L}",
         f'tasklist /FI "PID eq {pid}" 2>nul | find " {pid} " >nul && (ping -n 2 127.0.0.1 >nul & goto wait)',
         f'tasklist /FI "PID eq {ppid}" /FI "IMAGENAME eq {exe.name}" 2>nul | find " {ppid} " >nul && (ping -n 2 127.0.0.1 >nul & goto wait)',
         ":move",
-        f"move /Y {q(new)} {q(target)} >nul 2>&1",
+        f"move /Y {q(new)} {q(target)}{L}",
         "if not errorlevel 1 goto started",
         "set /a n+=1",
+        say("update: exe busy, retrying"),
+        f"if %n% equ 10 taskkill /F /IM {exe.name} /T{L}",
+        f"if %n% equ 10 if /I not {q(exe.name)}=={q(target.name)} taskkill /F /IM {target.name} /T{L}",
         "if %n% geq 60 goto failed",
         "ping -n 2 127.0.0.1 >nul",
         "goto move",
         ":started",
+        say("update: installed, starting"),
         f'start "" {q(target)}',
+        "ping -n 3 127.0.0.1 >nul",
+        # tidy up copies left by older versions of the updater (WorkoutTracker.new.exe, .new.new.exe ...)
+        f"del /F /Q {q(target.with_name('WorkoutTracker.new*.exe'))} >nul 2>&1",
     ]
-    # tidy up copies left by older versions of the updater (WorkoutTracker.new.exe, .new.new.exe ...)
-    lines += ["ping -n 3 127.0.0.1 >nul", f"del /F /Q {q(target.with_name('WorkoutTracker.new*.exe'))} >nul 2>&1"]
     if exe.resolve() != target.resolve() and not exe.name.startswith("WorkoutTracker.new"):
         lines += [f"del /F /Q {q(exe)} >nul 2>&1"]
-    lines += ["exit /b", ":failed", f'start "" {q(exe)}', "exit /b"]
+    lines += ["exit /b", ":failed", say("update: could not replace the exe, keeping the old version"),
+              f"del /F /Q {q(new)} >nul 2>&1",
+              f'tasklist /FI "IMAGENAME eq {exe.name}" 2>nul | find /I "{exe.name}" >nul || start "" {q(exe)}', "exit /b"]
     return "\r\n".join(lines) + "\r\n"
 
 
@@ -142,7 +158,7 @@ def apply(home: Path) -> dict:
             while chunk := r.read(1 << 20):
                 f.write(chunk)
         bat = Path(tempfile.gettempdir()) / "workout_update.cmd"
-        bat.write_text(_swap_script(os.getpid(), os.getppid(), exe, new, target), encoding="utf-8")
+        bat.write_text(_swap_script(os.getpid(), os.getppid(), exe, new, target, home / "update.log"), encoding="utf-8")
         _restart_later(["cmd", "/c", str(bat)])
         return {"ok": True, "updated_to": info["latest"], "restarting": True}
     # running from source

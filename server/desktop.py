@@ -95,7 +95,42 @@ class DesktopApi:
             return False
 
 
+_MUTEX = None
+
+
+def already_running() -> bool:
+    """One copy at a time: a second launch (double-click, taskbar) brings the open window
+    to the front and exits instead of starting another app and web view."""
+    global _MUTEX
+    if sys.platform != "win32":
+        return False
+    import ctypes
+    k32, u32 = ctypes.windll.kernel32, ctypes.windll.user32
+    k32.CreateMutexW.restype = ctypes.c_void_p
+    _MUTEX = k32.CreateMutexW(None, False, "Local\\WorkoutTracker.single-instance")
+    if k32.GetLastError() != 183:  # ERROR_ALREADY_EXISTS
+        return False
+    hwnd = u32.FindWindowW(None, "Workout Tracker")
+    if hwnd:
+        u32.ShowWindow(hwnd, 9)  # SW_RESTORE
+        u32.SetForegroundWindow(hwnd)
+    return True
+
+
+def tidy_install_folder() -> None:
+    """Remove a download left behind by an interrupted update."""
+    if getattr(sys, "frozen", False):
+        tmp = Path(sys.executable).with_name("WorkoutTracker.download.tmp")
+        try:
+            tmp.unlink()
+        except OSError:
+            pass
+
+
 def main() -> None:
+    if already_running():
+        return
+    tidy_install_folder()
     port = free_port(int(os.environ.get("WORKOUT_PORT", "8765")))
     host = os.environ.get("WORKOUT_HOST", "127.0.0.1")
     app = create_app()
