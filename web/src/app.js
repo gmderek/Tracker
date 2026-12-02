@@ -632,6 +632,7 @@ function updateLive(){
 /* desktop app: colour the Windows title bar to match the theme */
 var titleBarSent = "";
 function syncTitleBar(){
+  const cm = document.getElementById("csmeta"); if (cm) cm.content = theme()==="light" ? "only light" : "dark"; // stops Brave/Chrome force-dark from repainting Light
   const t = theme(), api = window.pywebview && window.pywebview.api;
   if (!api || !api.set_theme || titleBarSent === t) return;
   titleBarSent = t; try { api.set_theme(t); } catch(e){}

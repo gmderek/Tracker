@@ -1,5 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#16202c"></head><body><title>Workout Tracker</title>
 <meta name="claude:viewport-fit-sides" content="cover">
+<meta name="color-scheme" content="only light" id="csmeta">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
 <script type="application/json" id="claude-artifacts-manifest">{"permissions":["full-access"]}</script>
@@ -10,7 +11,7 @@
    COLOUR Quant palettes for the three modes; muscle red leads, Quant blue for controls
    TYPE Barlow Semi Condensed for headings and numbers, system UI for text
    LAYOUT laptop: figures + ring left, sessions right; phone: ring, figures, sessions, bottom tabs */
-:root,[data-theme=light]{color-scheme:light;--bg:#f3f4f6;--card:#fff;--ink:#16202c;--head:#233e62;--mute:#5d6875;--line:#d5d9de;--box:#eef1f4;--nav:#16202c;--navt:#e8eef4;
+:root,[data-theme=light]{color-scheme:only light;--bg:#f3f4f6;--card:#fff;--ink:#16202c;--head:#233e62;--mute:#5d6875;--line:#d5d9de;--box:#eef1f4;--nav:#16202c;--navt:#e8eef4;
  --acc:#1b75bc;--acct:#fff;--p:#c8372d;--s:#ee9f95;--st:#f8d9d4;--idle:#dccbc5;--sil:#f6f2ef;--silline:#a39a93;--bone:#8a7f6a;--ok:#2f8a47;--okbg:#e3f3e7;--f0a:#ddd3cf;--f0b:#b5a6a1;--skA:#f1dccf;--skB:#c9a18f;--edge:#5a2620;--fibD:rgba(60,8,6,.5);--fibF:rgba(90,60,56,.32);--stage:#f7f3f0;--m3d0:#b8a09b;--amb:#b97a0b;--ambbg:#fbf0d9;--bad:#c8372d;--badbg:#fbe3e0}
 [data-theme=medium]{color-scheme:dark;--bg:#1c2b3d;--card:#24374d;--ink:#eaf2f8;--head:#eaf2f8;--mute:#a9b8c7;--line:#34495f;--box:#2c4257;--nav:#16202c;--navt:#a9b8c7;
  --acc:#3ba9e8;--acct:#0e161f;--p:#ef7272;--s:#a54a4e;--st:#5e3640;--idle:#3a5068;--sil:#22344a;--silline:#4b6078;--bone:#c9b98f;--ok:#a8d989;--okbg:rgba(140,193,82,.18);--f0a:#6a7685;--f0b:#46505d;--skA:#b99c8e;--skB:#7d6156;--edge:#1c0f0d;--fibD:rgba(40,4,4,.55);--fibF:rgba(20,24,30,.4);--stage:#1f3044;--m3d0:#8a7a7c;--amb:#f0cc6b;--ambbg:rgba(255,193,7,.18);--bad:#f0928c;--badbg:rgba(241,69,61,.18)}
@@ -1805,6 +1806,7 @@ function updateLive(){
 /* desktop app: colour the Windows title bar to match the theme */
 var titleBarSent = "";
 function syncTitleBar(){
+  const cm = document.getElementById("csmeta"); if (cm) cm.content = theme()==="light" ? "only light" : "dark"; // stops Brave/Chrome force-dark from repainting Light
   const t = theme(), api = window.pywebview && window.pywebview.api;
   if (!api || !api.set_theme || titleBarSent === t) return;
   titleBarSent = t; try { api.set_theme(t); } catch(e){}
