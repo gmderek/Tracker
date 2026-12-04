@@ -136,7 +136,9 @@ def _swap_script(pid: int, ppid: int, exe: Path, new: Path, target: Path, log: P
 def _restart_later(cmd: list[str], delay: float = 1.0) -> None:
     def go():
         time.sleep(delay)
-        flags = getattr(subprocess, "DETACHED_PROCESS", 0) | getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0)
+        # CREATE_NO_WINDOW, not DETACHED_PROCESS: a detached cmd has no console, so every tasklist/find it
+        # runs opens its own console window and the pipe between them can hang (1.0.11 stuck on "waiting").
+        flags = getattr(subprocess, "CREATE_NO_WINDOW", 0) | getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0)
         subprocess.Popen(cmd, creationflags=flags, close_fds=True)
         os._exit(0)
     threading.Thread(target=go, daemon=True).start()
