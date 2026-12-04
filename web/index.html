@@ -62,11 +62,8 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--acc);outline-off
 .chip.l3{background:var(--p);color:#fff}.chip.l1{background:var(--st)}
 [data-theme=medium] .chip.l3,[data-theme=dark] .chip.l3{color:#16202c}
 .g-today{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:18px;align-items:start}
-.side{position:sticky;top:64px;display:grid;gap:12px}
 .datebar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
 .datebar h1{margin-right:6px}
-.ring{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center}
-.ring svg{width:150px;height:150px}
 .legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--mute);justify-content:center}
 .lv{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
 .sess-h{display:flex;justify-content:space-between;align-items:baseline;margin:16px 0 8px;gap:8px;flex-wrap:wrap}
@@ -195,13 +192,11 @@ tr[data-m]{cursor:pointer}tr[data-m]:hover td,tr.sel td{background:var(--box)}
 .toast button{background:none;border:0;color:#8fd0ff;font-weight:700}
 .banner{background:var(--ambbg);padding:8px max(4vw,16px);font-size:13px}
 .loading{padding:60px 0;text-align:center;color:var(--mute)}
-@media (max-width:900px){.g-today,.g-detail{grid-template-columns:minmax(0,1fr)}.side{position:static}}
+@media (max-width:900px){.g-today,.g-detail{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:700px){
  .nav .tabs{display:none}
  .bottom{display:flex!important}
  h1{font-size:24px}
- .ring svg{width:116px;height:116px}
- .side .figs{max-width:340px;margin:0 auto}
  main{padding-bottom:110px}
 }
 .bottom{display:none;position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--nav);padding:4px 6px calc(4px + env(safe-area-inset-bottom,0px));justify-content:space-around}
@@ -243,6 +238,26 @@ table.hg th.hn{position:sticky;left:0;z-index:2;background:var(--card);text-alig
 .g2c{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 @media (max-width:700px){table.hg th.hn{width:112px;min-width:104px;max-width:112px}.hname{padding-left:6px;gap:6px}.hname b{font-size:14px}.hname svg{width:14px;height:14px}table.hg thead th{width:46px;min-width:46px}.hc{width:46px}}
 .bottom button{flex:1 1 0;min-width:0}
+/* Today: pinned progress bar + Muscles drawer */
+.pbar{position:sticky;top:var(--navh,52px);z-index:15;display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap;padding:10px 14px;box-shadow:0 6px 14px -8px rgba(0,0,0,.35)}
+.pb-n{display:flex;align-items:baseline;gap:6px;min-width:104px}
+.pb-n b{font-size:30px;line-height:1;font-weight:700;color:var(--head)}
+.pb-bar{flex:1 1 380px;min-width:200px}
+.pb-track{position:relative;height:16px;border-radius:8px;background:var(--box);overflow:hidden}
+.pb-track i{position:absolute;top:0;bottom:0;left:0}
+.pb-band{background:var(--okbg)}.pb-am{background:var(--ink)}.pb-pm{background:var(--p)}.pb-min{width:2px;background:var(--ok)}
+.pb-scale{position:relative;height:16px;font-size:11.5px;color:var(--mute);display:flex;justify-content:space-between}
+.pb-scale .m{position:absolute;transform:translateX(-50%);color:var(--ok)}
+.pb-leg{display:flex;gap:4px 14px;flex-wrap:wrap}
+.mdtab{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:25;width:34px;padding:12px 0;border:1px solid var(--line);border-left:0;border-radius:0 10px 10px 0;background:var(--card);color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:8px;box-shadow:4px 0 12px -6px rgba(0,0,0,.4)}
+.mdtab svg{width:16px;height:16px}
+.mdtab span{writing-mode:vertical-rl;transform:rotate(180deg);font:600 13px "Barlow Semi Condensed",system-ui,sans-serif;letter-spacing:.05em;color:var(--ink)}
+.mdscrim{position:fixed;inset:0;z-index:40;background:rgba(10,16,24,.45);display:none}
+.mdrawer{position:fixed;left:0;top:0;bottom:0;z-index:41;width:min(360px,88vw);background:var(--card);border-right:1px solid var(--line);box-shadow:8px 0 28px rgba(0,0,0,.35);padding:calc(14px + env(safe-area-inset-top,0px)) 14px 14px;box-sizing:border-box;overflow-y:auto;display:flex;flex-direction:column;gap:10px;transform:translateX(-105%);visibility:hidden;transition:transform .22s ease,visibility 0s .22s}
+body.md-open .mdrawer{transform:none;visibility:visible;transition:transform .22s ease}
+body.md-open .mdscrim{display:block}
+@media (max-width:700px){.today{padding-left:8px}.pbar{padding:8px 10px}.pb-n b{font-size:24px}.pb-bar{flex-basis:100%;order:2}.pb-scale{display:none}.pb-leg{font-size:12.5px;gap:2px 10px;order:1;flex:1}.pbar{gap:4px 12px}
+ .mdtab{width:20px;height:96px;padding:0;justify-content:center}.mdtab span,.mdtab .ic{display:none}.mdtab svg{width:12px;height:12px;color:var(--p)}}
 
 </style>
 <nav class="nav" id="nav"></nav>
@@ -1798,22 +1813,17 @@ function navHtml(){
 const ICONS = {today:"M4 6h16M4 12h16M4 18h10",habits:"M12 3a9 9 0 1 1 0 18a9 9 0 1 1 0-18M8 12.5l3 3 5-6",plan:"M5 4h14v16H5zM8 8h8M8 12h8M8 16h5",muscles:"M12 3a3 3 0 1 1 0 6a3 3 0 1 1 0-6M7 11h10l-2 10h-6z",progress:"M4 20V10M10 20V4M16 20v-7M22 20H2",calendar:"M4 6h16v14H4zM4 10h16M9 3v5M15 3v5",settings:"M12 8a4 4 0 1 1 0 8a4 4 0 1 1 0-8M12 2v3M12 19v3M2 12h3M19 12h3"};
 function bottomHtml(){ return Object.keys(ICONS).map(k=>`<button class="${S.view===k?"on":""}" data-act="view" data-v="${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="${ICONS[k]}"/></svg>${k[0].toUpperCase()+k.slice(1)}</button>`).join(""); }
 
-function ringSvg(t){
-  const R=80, C=2*Math.PI*R, max=Math.max(S.cfg.maxReps, t.total), f = v => v/max*C;
-  const minA = S.cfg.minReps/max*360-90, over = t.total>S.cfg.maxReps;
-  const mx=100+R*Math.cos(minA*Math.PI/180), my=100+R*Math.sin(minA*Math.PI/180);
-  return `<svg viewBox="0 0 200 200" aria-label="Reps today">
-   <circle cx="100" cy="100" r="${R}" fill="none" stroke="var(--box)" stroke-width="18"/>
-   <circle cx="100" cy="100" r="${R}" fill="none" stroke="var(--ink)" stroke-width="18" stroke-dasharray="${f(t.am)} ${C}" transform="rotate(-90 100 100)"/>
-   <circle cx="100" cy="100" r="${R}" fill="none" stroke="${over?"var(--amb)":"var(--p)"}" stroke-width="18" stroke-dasharray="${f(t.pm)} ${C}" stroke-dashoffset="${-f(t.am)}" transform="rotate(-90 100 100)"/>
-   <circle cx="${mx}" cy="${my}" r="5" fill="var(--card)" stroke="var(--ok)" stroke-width="3"/>
-   <text x="100" y="104" text-anchor="middle" font-size="44" font-weight="700" fill="var(--head)" font-family="Barlow Semi Condensed,system-ui">${t.total}</text>
-   <text x="100" y="128" text-anchor="middle" font-size="13" fill="var(--mute)">reps today</text></svg>`;
-}
-function ringInfo(t){
-  const st = t.total>S.cfg.maxReps ? `<div class="bad">Over your ${S.cfg.maxReps} ceiling. Consider stopping for today.</div>` :
-    t.total>=S.cfg.minReps ? `<div class="sub okc">In your ${S.cfg.minReps}–${S.cfg.maxReps} target</div>` : `<div class="sub">${S.cfg.minReps-t.total} to reach ${S.cfg.minReps}</div>`;
-  return `<div><div class="sub"><i class="lv" style="background:var(--ink)"></i>Morning <b>${t.am}</b> of ${t.planAm}</div><div class="sub"><i class="lv" style="background:var(--p)"></i>Evening <b>${t.pm}</b> of ${t.planPm}</div><div class="sub">Planned ${t.plan} · day ${S.cfg.minReps}–${S.cfg.maxReps}</div>${st}</div>`;
+/* pinned progress bar: total reps, morning + evening, the min marker and the target band */
+function pbarHtml(t){
+  const c = S.cfg, max = Math.max(c.maxReps, t.total, 1), pc = v => (Math.max(0,v)/max*100).toFixed(2)+"%", over = t.total>c.maxReps;
+  const st = over ? `<span class="gap">Over your ${c.maxReps} ceiling. Consider stopping for today.</span>` :
+    t.total>=c.minReps ? `<span class="okc">In your ${c.minReps}–${c.maxReps} target</span>` : `<span>${c.minReps-t.total} to reach ${c.minReps}</span>`;
+  return `<div class="pb-n"><b class="num">${t.total}</b><span class="sub">reps today</span></div>
+   <div class="pb-bar"><div class="pb-track" role="img" aria-label="${t.total} reps: morning ${t.am}, evening ${t.pm}; target ${c.minReps} to ${c.maxReps}">
+     <i class="pb-band" style="left:${pc(c.minReps)};width:${pc(c.maxReps-c.minReps)}"></i><i class="pb-am" style="width:${pc(t.am)}"></i>
+     <i class="pb-pm" style="left:${pc(t.am)};width:${pc(t.pm)}${over?";background:var(--amb)":""}"></i><i class="pb-min" style="left:${pc(c.minReps)}"></i></div>
+    <div class="pb-scale"><span>0</span><span class="m" style="left:${pc(c.minReps)}">${c.minReps} min</span><span>${max===c.maxReps?c.maxReps+" ceiling":max}</span></div></div>
+   <div class="pb-leg sub"><span><i class="lv" style="background:var(--ink)"></i>Morning <b>${t.am}</b> of ${t.planAm}</span><span><i class="lv" style="background:var(--p)"></i>Evening <b>${t.pm}</b> of ${t.planPm}</span>${st}</div>`;
 }
 function vToday(){
   const date = S.date, {week,cycle} = weekInfo(date), pd = planDayFor(date), log = S.logs[date]||{};
@@ -1826,13 +1836,13 @@ function vToday(){
    <input type="date" value="${date}" data-act="pickdate" aria-label="Pick date"> <span class="pill acc">Week ${week} of 4 · ${WEEK_LABEL(week)}</span>${cycle>1?`<span class="pill">Cycle ${cycle}</span>`:""}
    <select data-act="planday" aria-label="Plan day">${dayOpts}</select>${log.planDay!=null && +log.planDay !== schedDay(date) ? `<button class="btn ghost sm" data-act="planreset" title="This date was switched by hand">Back to ${DOW_LONG[parse(date).getDay()]}'s plan (${schedDay(date)?"Day "+schedDay(date):"rest"})</button>`:""}
    <label class="sub row" style="gap:4px">Body wt <input type="number" step="0.1" inputmode="decimal" style="width:90px" value="${esc(log.bw??"")}" data-act="bw"> ${esc(S.cfg.units)}</label></div>
-  <div class="g-today"><div class="side">
-   <div class="card ring" id="ring">${ringSvg(t)}${ringInfo(t)}</div>
-   <div class="card"><div class="row" style="justify-content:space-between"><b>${done.length?"Muscles worked":"Muscles planned"}</b><button class="btn ghost sm" data-act="view" data-v="muscles">Weekly coverage →</button></div>
+  <div class="today"><div class="card pbar" id="pbar">${pbarHtml(t)}</div>
+  <button class="mdtab" data-act="mdopen" aria-label="Open ${done.length?"Muscles worked":"Muscles planned"}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="var(--p)" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="${ICONS.muscles}"/></svg><span>MUSCLES</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  <div class="mdscrim" data-act="mdclose" aria-hidden="true"></div>
+  <aside class="mdrawer" aria-label="${done.length?"Muscles worked":"Muscles planned"}"><div class="row" style="justify-content:space-between"><h2 style="margin:0">${done.length?"Muscles worked":"Muscles planned"}</h2><button class="btn sm" data-act="mdclose" aria-label="Close">✕</button></div>
     <div class="figs fig">${fig("f",lv,{})}${fig("b",lv,{})}</div>
-    <div class="legend"><span><i class="lv" style="background:var(--p)"></i>primary</span><span><i class="lv" style="background:var(--s)"></i>secondary</span><span><i class="lv" style="background:var(--st)"></i>stabilizer</span></div></div>
-   <div class="card"><b>Notes</b><textarea data-act="notes" rows="3" style="width:100%;margin-top:6px" placeholder="How did it feel? Hips, back…">${esc(log.notes||"")}</textarea></div>
-  </div><div>`;
+    <div class="legend"><span><i class="lv" style="background:var(--p)"></i>primary</span><span><i class="lv" style="background:var(--s)"></i>secondary</span><span><i class="lv" style="background:var(--st)"></i>stabilizer</span></div>
+    <button class="btn ghost sm" data-act="view" data-v="muscles" style="margin-top:8px">Weekly coverage →</button></aside>`;
   if (pd===0) html += `<div class="card" style="margin-bottom:10px"><h2>Rest day</h2><div class="sub">Walk, stretch, recover. You can still log anything below or pick a plan day above.</div></div>`;
   for (const ses of ["am","pm"]){
     const list = items.filter(x=>x.ses===ses);
@@ -1841,7 +1851,7 @@ function vToday(){
     if (ses==="pm") html += topUpHtml(date, t, items);
     html += `<button class="btn" data-act="addEx" data-ses="${ses}">+ Add exercise to ${ses==="am"?"morning":"evening"}</button>`;
   }
-  return html + `</div></div>`;
+  return html + `</div>`;
 }
 function exCard(x){
   const E = LIB[x.it.ex] || {n:x.it.ex,m:{},eq:"body",j:{hip:0,knee:0,back:0,shoulder:0}};
@@ -2160,7 +2170,8 @@ function openDetail(ex){ S.modal = {type:"detail", ex}; openModal(detailHtml(ex)
 function render(){
   S.deferRender = false; hReset();
   document.documentElement.dataset.theme = theme(); syncTitleBar();
-  $("#nav").innerHTML = navHtml(); $("#bottom").innerHTML = bottomHtml();
+  $("#nav").innerHTML = navHtml(); $("#bottom").innerHTML = bottomHtml(); setNavH();
+  document.body.classList.toggle("md-open", S.view==="today" && !!S.mdOpen);
   if (!S.ready){ $("#main").innerHTML = `<div class="loading">Loading…</div>`; return; }
   const v = {today:vToday, habits:vHabits, plan:vPlan, muscles:vMuscles, progress:vProgress, calendar:vCalendar, settings:vSettings}[S.view] || vToday;
   $("#main").innerHTML = v();
@@ -2169,7 +2180,7 @@ function render(){
   if (S.view==="habits") drawHabitCharts();
 }
 function updateLive(){
-  const t = dayTotals(S.date); const r = $("#ring"); if (r) r.innerHTML = ringSvg(t)+ringInfo(t);
+  const t = dayTotals(S.date); const r = $("#pbar"); if (r) r.innerHTML = pbarHtml(t);
   for (const ses of ["am","pm"]){ const el = $("#st-"+ses); if (el) el.textContent = `${t[ses]} of ${t[ses==="am"?"planAm":"planPm"]} reps`; }
 }
 /* desktop app: colour the Windows title bar to match the theme */
@@ -2200,7 +2211,8 @@ document.addEventListener("click", async ev=>{
   if ((tag==="INPUT" && b.type!=="checkbox") || tag==="SELECT" || tag==="TEXTAREA") return;
   if (b.type==="checkbox" && a!=="layer") return;
   switch(a){
-    case "view": S.view = b.dataset.v; closeModal(); render(); window.scrollTo(0,0); break;
+    case "view": S.view = b.dataset.v; S.mdOpen = false; closeModal(); render(); window.scrollTo(0,0); break;
+    case "mdopen": case "mdclose": mDrawer(a==="mdopen"); break;
     case "planreset": { const l = logFor(S.date); l.planDay = null; saveLog(S.date); render(); break; }
     case "theme": try { localStorage.setItem("wt-theme", b.dataset.t); } catch(e){} render(); break;
     case "date": S.date = addDays(S.date, +b.dataset.n); render(); break;
@@ -2296,7 +2308,18 @@ document.addEventListener("change", ev=>{
   else if (a==="pcmode"){ fetch("api/mode",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({mode:b.checked?"primary":"backup"})}).then(()=>S.store.health()).then(()=>render()); }
 });
 document.addEventListener("focusout", ()=>{ setTimeout(()=>{ if (S.deferRender && !(document.activeElement && /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))) render(); }, 50); });
-document.addEventListener("keydown", ev=>{ if (ev.key==="Escape") closeModal(); });
+document.addEventListener("keydown", ev=>{ if (ev.key==="Escape"){ closeModal(); mDrawer(false); } });
+/* Muscles drawer on Today: tab on the left edge, swipe in from the edge on a phone, swipe back to close */
+function mDrawer(open){ S.mdOpen = !!open; document.body.classList.toggle("md-open", S.view==="today" && S.mdOpen); }
+let mdTouch = null;
+document.addEventListener("touchstart", e => { if (S.view!=="today" || e.touches.length!==1) return; const x = e.touches[0].clientX;
+  mdTouch = (!S.mdOpen && x < 24) || (S.mdOpen && e.target.closest && e.target.closest(".mdrawer")) ? {x, y:e.touches[0].clientY} : null; }, {passive:true});
+document.addEventListener("touchmove", e => { if (!mdTouch) return; const dx = e.touches[0].clientX-mdTouch.x, dy = e.touches[0].clientY-mdTouch.y;
+  if (Math.abs(dy) > Math.abs(dx)) { mdTouch = null; return; }
+  if (!S.mdOpen && dx > 50){ mDrawer(true); mdTouch = null; } else if (S.mdOpen && dx < -60){ mDrawer(false); mdTouch = null; } }, {passive:true});
+/* the pinned bar sits just under the menu bar, whose height changes as it wraps */
+function setNavH(){ const n = $("#nav"); if (n) document.documentElement.style.setProperty("--navh", n.offsetHeight+"px"); }
+if (window.ResizeObserver) new ResizeObserver(setNavH).observe(document.getElementById("nav")); else addEventListener("resize", setNavH);
 
 function exMenu(k, v){
   const x = dayItems(S.date).find(z=>z.key===k); if (!x) return;
