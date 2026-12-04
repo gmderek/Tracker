@@ -149,7 +149,10 @@ def main() -> None:
             return
     api = DesktopApi()
     api._window = webview.create_window("Tracker", url, width=1280, height=900, min_size=(380, 600), js_api=api)
-    webview.start()
+    # Keep the web view's storage (theme and other per-device choices) between launches and updates.
+    # pywebview defaults to private mode, which wiped it every start.
+    home = Path(os.environ.get("WORKOUT_HOME", Path.home() / "Documents" / "WorkoutApp"))
+    webview.start(private_mode=False, storage_path=str(home / "webview"))
 
 
 if __name__ == "__main__":

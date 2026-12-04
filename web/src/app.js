@@ -648,7 +648,7 @@ function syncTitleBar(){
   titleBarSent = t; try { api.set_theme(t); } catch(e){}
 }
 window.addEventListener("pywebviewready", () => { titleBarSent = ""; syncTitleBar(); });
-function theme(){ try { return localStorage.getItem("wt-theme") || "light"; } catch(e){ return "light"; } }
+function theme(){ try { return localStorage.getItem("wt-theme") || "medium"; } catch(e){ return "medium"; } }
 function toast(msg, undo){ const old = $(".toast"); if (old) old.remove(); const t = document.createElement("div"); t.className="toast"; t.innerHTML = `<span>${esc(msg)}</span>${undo?`<button>Undo</button>`:""}`; document.body.appendChild(t); if (undo) t.querySelector("button").onclick = ()=>{ undo(); t.remove(); }; setTimeout(()=>t.remove(), 6000); }
 
 /* ======================= log mutations ======================= */
