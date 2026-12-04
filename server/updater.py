@@ -21,7 +21,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-REPO = "gmderek/Workout"
+REPO = "gmderek/Tracker"
 API = f"https://api.github.com/repos/{REPO}/releases/latest"
 ROOT = Path(__file__).resolve().parent.parent
 
