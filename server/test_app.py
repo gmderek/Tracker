@@ -66,7 +66,7 @@ def test_export_matches_import_format(client):
 
 def test_serves_front_end(client):
     r = client.get("/")
-    assert r.status_code == 200 and b"Workout Tracker" in r.data
+    assert r.status_code == 200 and b"<title>Tracker</title>" in r.data and b"habits.js" not in r.data and b"vHabits" in r.data
 
 
 def test_update_token_and_check(client, monkeypatch):

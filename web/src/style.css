@@ -204,3 +204,35 @@ tr[data-m]{cursor:pointer}tr[data-m]:hover td,tr.sel td{background:var(--box)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 @media (max-width:640px){.ex-h{grid-template-columns:72px minmax(0,1fr) 72px}.ex-h .mini,.ex-h svg.stick{width:72px}
  .rcol{display:grid;gap:6px;justify-items:end}.rcol .mcol{order:-1}}
+/* habits */
+.hwrap{overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;cursor:grab}
+.hwrap.drag{cursor:grabbing;user-select:none}
+table.hg{border-collapse:separate;border-spacing:0;width:max-content;font-size:14px}
+table.hg th,table.hg td{border-bottom:1px solid var(--line);padding:0;text-align:center;vertical-align:middle}
+table.hg tbody tr:last-child th,table.hg tbody tr:last-child td{border-bottom:0}
+table.hg thead th{font:600 12.5px/1.15 "Barlow Semi Condensed",system-ui,sans-serif;color:var(--mute);padding:4px 0 6px;width:52px;min-width:52px;white-space:nowrap}
+table.hg thead th b{display:block;font-size:15px;color:var(--ink)}
+table.hg thead th i{display:block;font-style:normal;font-size:11px;color:var(--acc)}
+table.hg thead th.td{background:color-mix(in srgb,var(--acc) 18%,transparent);border-radius:6px}
+table.hg th.hn{position:sticky;left:0;z-index:2;background:var(--card);text-align:left;width:170px;min-width:150px;max-width:190px;border-right:1px solid var(--line);box-shadow:4px 0 6px -4px rgba(0,0,0,.18)}
+.hname{display:flex;align-items:center;gap:8px;background:none;border:0;padding:6px 8px 6px 10px;text-align:left;width:100%;min-height:54px}
+.hname svg{flex:none}
+.hname b{display:block;font-size:15px;line-height:1.2;font-weight:650}
+.hname small{display:block;font-size:11px;color:var(--mute);line-height:1.3}
+.hc{width:52px;height:54px;border:0;background:none;display:grid;place-items:center;font:700 19px "Barlow Semi Condensed",system-ui,sans-serif;color:var(--ink);padding:0;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+.hc:hover{background:var(--box)}
+.hc.z{color:var(--mute);opacity:.55;font-weight:600}
+.hc.auto svg{opacity:.38}
+.hc.lk{text-decoration:underline dotted;text-underline-offset:4px;text-decoration-thickness:1.5px}
+.hin{width:50px;font-size:16px;text-align:center;min-height:44px;padding:2px}
+.hform{display:grid;gap:12px;max-width:560px}
+.hl{display:grid;gap:4px;font-size:13px;color:var(--mute)}
+.hl input,.hl select,.hl textarea{color:var(--ink)}
+.htype{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.htype button{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px;text-align:left;display:grid;gap:2px}
+.htype button.on{border:2px solid var(--acc);padding:9px;background:color-mix(in srgb,var(--acc) 12%,var(--card))}
+.hsw{width:34px;height:34px;border-radius:50%;border:2px solid transparent;padding:0}
+.hsw.on{border-color:var(--ink);box-shadow:0 0 0 2px var(--card) inset}
+.g2c{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media (max-width:700px){table.hg th.hn{width:112px;min-width:104px;max-width:112px}.hname{padding-left:6px;gap:6px}.hname b{font-size:14px}.hname svg{width:14px;height:14px}table.hg thead th{width:46px;min-width:46px}.hc{width:46px}}
+.bottom button{flex:1 1 0;min-width:0}

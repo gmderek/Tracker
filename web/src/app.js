@@ -255,14 +255,14 @@ const jointTags = E => ["hip","knee","back","shoulder"].filter(k=>E.j[k]>=1).map
 
 /* ======================= views ======================= */
 function navHtml(){
-  const tabs = [["today","Today"],["plan","Plan"],["muscles","Muscles"],["progress","Progress"],["calendar","Calendar"],["settings","Settings"]];
+  const tabs = [["today","Today"],["habits","Habits"],["plan","Plan"],["muscles","Muscles"],["progress","Progress"],["calendar","Calendar"],["settings","Settings"]];
   const th = document.documentElement.dataset.theme;
-  return `<div class="brand"><svg viewBox="0 0 24 24"><rect x="1" y="9" width="4" height="6" rx="1" fill="var(--p)"/><rect x="19" y="9" width="4" height="6" rx="1" fill="var(--p)"/><rect x="5" y="6" width="3" height="12" rx="1" fill="#fff"/><rect x="16" y="6" width="3" height="12" rx="1" fill="#fff"/><rect x="8" y="11" width="8" height="2" fill="#fff"/></svg>Workout</div>
+  return `<div class="brand"><svg viewBox="0 0 24 24"><rect x="1" y="9" width="4" height="6" rx="1" fill="var(--p)"/><rect x="19" y="9" width="4" height="6" rx="1" fill="var(--p)"/><rect x="5" y="6" width="3" height="12" rx="1" fill="#fff"/><rect x="16" y="6" width="3" height="12" rx="1" fill="#fff"/><rect x="8" y="11" width="8" height="2" fill="#fff"/></svg>Tracker</div>
   <div class="tabs">${tabs.map(([k,l])=>`<button class="tab${S.view===k?" on":""}" data-act="view" data-v="${k}">${l}</button>`).join("")}</div>
   <span class="spacer"></span><span class="sync" id="sync"></span>
   <div class="seg">${[["light","Light"],["medium","Med dark"],["dark","Dark"]].map(([k,l])=>`<button data-act="theme" data-t="${k}" class="${th===k?"on":""}">${l}</button>`).join("")}</div>`;
 }
-const ICONS = {today:"M4 6h16M4 12h16M4 18h10",plan:"M5 4h14v16H5zM8 8h8M8 12h8M8 16h5",muscles:"M12 3a3 3 0 1 1 0 6a3 3 0 1 1 0-6M7 11h10l-2 10h-6z",progress:"M4 20V10M10 20V4M16 20v-7M22 20H2",calendar:"M4 6h16v14H4zM4 10h16M9 3v5M15 3v5",settings:"M12 8a4 4 0 1 1 0 8a4 4 0 1 1 0-8M12 2v3M12 19v3M2 12h3M19 12h3"};
+const ICONS = {today:"M4 6h16M4 12h16M4 18h10",habits:"M12 3a9 9 0 1 1 0 18a9 9 0 1 1 0-18M8 12.5l3 3 5-6",plan:"M5 4h14v16H5zM8 8h8M8 12h8M8 16h5",muscles:"M12 3a3 3 0 1 1 0 6a3 3 0 1 1 0-6M7 11h10l-2 10h-6z",progress:"M4 20V10M10 20V4M16 20v-7M22 20H2",calendar:"M4 6h16v14H4zM4 10h16M9 3v5M15 3v5",settings:"M12 8a4 4 0 1 1 0 8a4 4 0 1 1 0-8M12 2v3M12 19v3M2 12h3M19 12h3"};
 function bottomHtml(){ return Object.keys(ICONS).map(k=>`<button class="${S.view===k?"on":""}" data-act="view" data-v="${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="${ICONS[k]}"/></svg>${k[0].toUpperCase()+k.slice(1)}</button>`).join(""); }
 
 function ringSvg(t){
@@ -431,9 +431,30 @@ function vProgress(){
    <div class="card"><h2>Primary days by muscle group, this week</h2><div id="grpBars"></div></div></div>`;
 }
 const charts = [];
+function resetCharts(){ charts.forEach(o=>o.disconnect()); charts.length = 0; }
+/* draw fn(el) now and whenever el is resized */
+function attachChart(el, fn){ if (!el) return; const ro = new ResizeObserver(()=>{ if (el.clientWidth>60 && el.clientHeight>60) fn(el); }); ro.observe(el); charts.push(ro); }
+/* line chart of [ymd, value] points. o: target (dashed goal line), min/max (fixed range), fmt (value label), dots */
+function lineChart(el, pts, color, unit, o){
+  o = o || {}; const fmt = o.fmt || (v => Math.round(v*10)/10);
+  const W=el.clientWidth,H=el.clientHeight,ml=40,mb=22,mt=14,mr=46;
+  if (pts.length<1){ el.innerHTML = `<svg><text x="${W/2}" y="${H/2}" text-anchor="middle">No entries yet</text></svg>`; return; }
+  const xs = pts.map(p=>parse(p[0]).getTime()), vs = pts.map(p=>p[1]);
+  let x0=Math.min(...xs), x1=Math.max(...xs); if (x1===x0){ x0-=864e5*3; x1+=864e5*3; }
+  let v0, v1;
+  if (o.min!=null && o.max!=null){ v0 = o.min; v1 = o.max; }
+  else { v0=Math.min(...vs, o.target ?? Infinity); v1=Math.max(...vs, o.target ?? -Infinity); const padv=Math.max(2,(v1-v0)*.15); v0=Math.max(0,v0-padv); v1+=padv; }
+  const X = t => ml+(W-ml-mr)*(t-x0)/(x1-x0), Y = v => mt+(H-mt-mb)*(1-(v-v0)/(v1-v0));
+  let s=""; for (let i=0;i<=3;i++){ const v=v0+(v1-v0)*i/3; s += `<line x1="${ml}" x2="${W-mr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${ml-4}" y="${Y(v)+4}" text-anchor="end">${esc(fmt(Math.round(v)))}</text>`; }
+  if (o.target!=null) s += `<line x1="${ml}" x2="${W-mr}" y1="${Y(o.target)}" y2="${Y(o.target)}" stroke="var(--ok)" stroke-width="1.5" stroke-dasharray="5 4"/><text x="${W-mr}" y="${Y(o.target)-5}" text-anchor="end" style="fill:var(--ok)">target ${esc(fmt(o.target))}</text>`;
+  s += `<polyline points="${pts.map(p=>X(parse(p[0]).getTime())+","+Y(p[1])).join(" ")}" fill="none" stroke="${color}" stroke-width="2.5" stroke-linejoin="round"/>`;
+  if (o.dots !== false && pts.length <= 120) pts.forEach(p=>{ s += `<circle cx="${X(parse(p[0]).getTime())}" cy="${Y(p[1])}" r="3.5" fill="${color}"><title>${p[0]}: ${esc(fmt(p[1]))} ${esc(unit)}</title></circle>`; });
+  const lp = pts[pts.length-1]; s += `<text x="${X(parse(lp[0]).getTime())+6}" y="${Y(lp[1])+4}" style="fill:var(--ink);font-weight:700">${esc(fmt(lp[1]))}</text>`;
+  s += `<text x="${ml}" y="${H-5}">${pts[0][0]}</text><text x="${W-mr}" y="${H-5}" text-anchor="end">${lp[0]}</text>`;
+  el.innerHTML = `<svg>${s}</svg>`;
+}
 function drawCharts(){
-  charts.forEach(o=>o.disconnect()); charts.length = 0;
-  const attach = (el, fn) => { if (!el) return; const ro = new ResizeObserver(()=>{ if (el.clientWidth>60 && el.clientHeight>60) fn(el); }); ro.observe(el); charts.push(ro); };
+  resetCharts(); const attach = attachChart, line = lineChart;
   const td = todayStr(); const N = S.range;
   attach($("#chReps"), el=>{
     const W=el.clientWidth,H=el.clientHeight,ml=34,mb=22,mt=8; const days=[...Array(N)].map((_,i)=>addDays(td,i-N+1));
@@ -446,20 +467,6 @@ function drawCharts(){
     if (!Object.keys(S.logs).length) s += `<text x="${(W+ml)/2}" y="${H/2}" text-anchor="middle">Log a session and it shows up here</text>`;
     el.innerHTML = `<svg>${s}</svg>`;
   });
-  const line = (el, pts, color, unit) => {
-    const W=el.clientWidth,H=el.clientHeight,ml=40,mb=22,mt=14,mr=46;
-    if (pts.length<1){ el.innerHTML = `<svg><text x="${W/2}" y="${H/2}" text-anchor="middle">No entries yet</text></svg>`; return; }
-    const xs = pts.map(p=>parse(p[0]).getTime()), vs = pts.map(p=>p[1]);
-    let x0=Math.min(...xs), x1=Math.max(...xs); if (x1===x0){ x0-=864e5*3; x1+=864e5*3; }
-    let v0=Math.min(...vs), v1=Math.max(...vs); const padv=Math.max(2,(v1-v0)*.15); v0=Math.max(0,v0-padv); v1+=padv;
-    const X = t => ml+(W-ml-mr)*(t-x0)/(x1-x0), Y = v => mt+(H-mt-mb)*(1-(v-v0)/(v1-v0));
-    let s=""; for (let i=0;i<=3;i++){ const v=v0+(v1-v0)*i/3; s += `<line x1="${ml}" x2="${W-mr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${ml-4}" y="${Y(v)+4}" text-anchor="end">${Math.round(v)}</text>`; }
-    s += `<polyline points="${pts.map(p=>X(parse(p[0]).getTime())+","+Y(p[1])).join(" ")}" fill="none" stroke="${color}" stroke-width="2.5"/>`;
-    pts.forEach(p=>{ s += `<circle cx="${X(parse(p[0]).getTime())}" cy="${Y(p[1])}" r="3.5" fill="${color}"><title>${p[0]}: ${p[1]} ${unit}</title></circle>`; });
-    const lp = pts[pts.length-1]; s += `<text x="${X(parse(lp[0]).getTime())+6}" y="${Y(lp[1])+4}" style="fill:var(--ink);font-weight:700">${lp[1]}</text>`;
-    s += `<text x="${ml}" y="${H-5}">${pts[0][0]}</text><text x="${W-mr}" y="${H-5}" text-anchor="end">${lp[0]}</text>`;
-    el.innerHTML = `<svg>${s}</svg>`;
-  };
   attach($("#chEx"), el=>{ const pts = Object.keys(S.logs).sort().map(d=>{ let w=0; for (const k in S.logs[d].entries||{}){ const e=S.logs[d].entries[k]; if (e.ex===S.chartEx) for (const s of e.sets||[]) if (s.done) w=Math.max(w,+s.w||0);} return [d,w]; }).filter(p=>p[1]>0); line(el, pts, "var(--p)", S.cfg.units); });
   attach($("#chBw"), el=>line(el, Object.keys(S.logs).sort().filter(d=>+S.logs[d].bw>0).map(d=>[d,+S.logs[d].bw]), "var(--acc)", S.cfg.units));
   attach($("#chVol"), el=>{
@@ -618,14 +625,15 @@ function openDetail(ex){ S.modal = {type:"detail", ex}; openModal(detailHtml(ex)
 
 /* ======================= render ======================= */
 function render(){
-  S.deferRender = false;
+  S.deferRender = false; hReset();
   document.documentElement.dataset.theme = theme(); syncTitleBar();
   $("#nav").innerHTML = navHtml(); $("#bottom").innerHTML = bottomHtml();
-  if (!S.ready){ $("#main").innerHTML = `<div class="loading">Loading your workouts…</div>`; return; }
-  const v = {today:vToday, plan:vPlan, muscles:vMuscles, progress:vProgress, calendar:vCalendar, settings:vSettings}[S.view] || vToday;
+  if (!S.ready){ $("#main").innerHTML = `<div class="loading">Loading…</div>`; return; }
+  const v = {today:vToday, habits:vHabits, plan:vPlan, muscles:vMuscles, progress:vProgress, calendar:vCalendar, settings:vSettings}[S.view] || vToday;
   $("#main").innerHTML = v();
   setSync(S.lastSync||"Ready");
   if (S.view==="progress") drawCharts();
+  if (S.view==="habits") drawHabitCharts();
 }
 function updateLive(){
   const t = dayTotals(S.date); const r = $("#ring"); if (r) r.innerHTML = ringSvg(t)+ringInfo(t);

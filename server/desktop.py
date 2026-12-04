@@ -84,7 +84,7 @@ class DesktopApi:
             pass
         try:
             import ctypes
-            return int(ctypes.windll.user32.FindWindowW(None, "Workout Tracker") or 0)
+            return int(ctypes.windll.user32.FindWindowW(None, "Tracker") or 0)
         except Exception:
             return 0
 
@@ -110,7 +110,7 @@ def already_running() -> bool:
     _MUTEX = k32.CreateMutexW(None, False, "Local\\WorkoutTracker.single-instance")
     if k32.GetLastError() != 183:  # ERROR_ALREADY_EXISTS
         return False
-    hwnd = u32.FindWindowW(None, "Workout Tracker")
+    hwnd = u32.FindWindowW(None, "Tracker")
     if hwnd:
         u32.ShowWindow(hwnd, 9)  # SW_RESTORE
         u32.SetForegroundWindow(hwnd)
@@ -148,7 +148,7 @@ def main() -> None:
         except KeyboardInterrupt:
             return
     api = DesktopApi()
-    api._window = webview.create_window("Workout Tracker", url, width=1280, height=900, min_size=(380, 600), js_api=api)
+    api._window = webview.create_window("Tracker", url, width=1280, height=900, min_size=(380, 600), js_api=api)
     webview.start()
 
 

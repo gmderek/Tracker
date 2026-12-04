@@ -1,4 +1,8 @@
-# Workout Tracker
+# Tracker
+
+Workout tracker plus a **Habits** tab (formerly the separate Habits phone app): Yes/No and measurable habits,
+a day grid that slides back day by day, habit-strength and value line graphs, and import from the Habits app's CSV export.
+Morning/Evening Reps habits can fill themselves from the workout log.
 
 Personal tracker for a 6-day full-body plan (plates, Smith machine, dual-stack functional trainer):
 morning and evening sessions, a 160–320 daily rep target, muscle-level anatomy per exercise,
@@ -29,7 +33,7 @@ then open `http://<pc-name>:8765/` on the phone and use "Add to Home Screen".
 ## Develop
 
 The app is one HTML file built from `web/src/` (`library.js` = muscles, anatomy shapes, exercise
-library and the printed plan; `app.js` = everything else).
+library and the printed plan; `habits.js` = the Habits tab; `app.js` = everything else).
 
 ```
 python build.py          # writes web/index.html (Flask) and dist/artifact.html (Claude page)
